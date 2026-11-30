@@ -114,4 +114,36 @@
       syncState(likedSet.has(id));
     });
   });
+
+  // 21st.dev command search shortcut ('/' or Ctrl+K)
+  document.addEventListener('keydown', (e) => {
+    const tag = document.activeElement?.tagName;
+    const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+    if ((e.key === '/' && !isTyping) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) {
+      const searchInput = document.querySelector('.spatial-navbar .spatial-search-input');
+      if (searchInput) {
+        e.preventDefault();
+        searchInput.focus();
+        searchInput.select();
+      }
+    }
+  });
+
+  // Amicro animated KPI counters
+  document.querySelectorAll('[data-count-to]').forEach((el) => {
+    const target = Number(el.dataset.countTo || 0);
+    if (!target || prefersReducedMotion) return;
+    let current = 0;
+    const steps = 18;
+    const stepVal = target / steps;
+    const timer = setInterval(() => {
+      current += stepVal;
+      if (current >= target) {
+        el.textContent = String(target);
+        clearInterval(timer);
+      } else {
+        el.textContent = String(Math.floor(current));
+      }
+    }, 24);
+  });
 })();

@@ -46,7 +46,27 @@ body {
   position: relative;
 }
 
-/* ---------- Ambient Spatial Light Field ---------- */
+/* ---------- Ambient Spatial Light Field + ThreeUI WebGL Shader ---------- */
+#spatialShaderCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.spatial-grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 15%, #000 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 15%, #000 40%, transparent 100%);
+  pointer-events: none;
+}
+
 .spatial-ambient {
   position: fixed;
   inset: 0;
@@ -1044,6 +1064,133 @@ body {
   height: 100%;
   object-fit: cover;
   border-radius: 12px;
+}
+
+/* ---------- 21st.dev Animated Conic Border Beam & Bento ---------- */
+@property --beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.border-beam-wrap {
+  position: relative;
+  border-radius: 26px;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--beam-angle),
+    rgba(255, 255, 255, 0.12) 0deg,
+    rgba(255, 56, 92, 0.85) 60deg,
+    rgba(99, 102, 241, 0.85) 120deg,
+    rgba(34, 211, 238, 0.75) 180deg,
+    rgba(255, 255, 255, 0.12) 240deg,
+    rgba(255, 255, 255, 0.12) 360deg
+  );
+  animation: beamSpin 7s linear infinite;
+}
+
+@keyframes beamSpin {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+.border-beam-inner {
+  border-radius: 24.5px;
+  background: linear-gradient(155deg, rgba(14, 20, 36, 0.9), rgba(8, 12, 24, 0.86));
+  backdrop-filter: blur(28px) saturate(185%);
+  overflow: hidden;
+}
+
+/* Supahero Cinematic Bento */
+.supahero-shell {
+  position: relative;
+  padding: 2.5rem 2.25rem;
+  margin-bottom: 1.75rem;
+  border-radius: 30px;
+  background: linear-gradient(145deg, rgba(16, 23, 42, 0.74), rgba(9, 13, 24, 0.62));
+  backdrop-filter: blur(30px) saturate(185%);
+  -webkit-backdrop-filter: blur(30px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 30px 70px -16px rgba(0, 0, 0, 0.72);
+  overflow: hidden;
+}
+
+.supahero-headline {
+  font-size: clamp(2.15rem, 4.2vw, 3.45rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.06;
+}
+
+.cta-glow-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.82rem 1.75rem;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: #ffffff !important;
+  background: var(--accent-grad);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 12px 32px -4px rgba(255, 56, 92, 0.65),
+    0 0 0 4px rgba(255, 56, 92, 0.14);
+  text-decoration: none;
+  overflow: hidden;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+
+.cta-glow-pill:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 18px 40px -4px rgba(255, 56, 92, 0.82),
+    0 0 0 6px rgba(255, 56, 92, 0.22);
+}
+
+.kbd-hint {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.45rem;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.bento-stat-tile {
+  padding: 0.9rem 1.05rem;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  backdrop-filter: blur(16px);
+}
+
+.profile-ring-animated {
+  position: relative;
+  padding: 3px;
+  border-radius: 32px;
+  background: conic-gradient(from var(--beam-angle), #ff385c, #6366f1, #22d3ee, #ff385c);
+  animation: beamSpin 6s linear infinite;
+  display: inline-flex;
+}
+
+.profile-ring-animated > .profile-avatar-xl {
+  border: 3px solid #0b1120;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .border-beam-wrap,
+  .profile-ring-animated {
+    animation: none;
+  }
 }
 
 /* ---------- Footer ---------- */

@@ -16,27 +16,28 @@
   const selectedCat = typeof category !== "undefined" && category ? category : "Trending";
   const currentQuery = typeof q !== "undefined" && q ? q : "";
   const featuredStay = arr && arr.length > 0 ? arr[0] : null;
+  const uniqueCountries = new Set((arr || []).map((item) => item.country).filter(Boolean)).size;
 %>
 
-<!-- Supahero + 21st.dev Bento Hero -->
-<section class="spatial-hero glass-panel reveal-up">
+<!-- Supahero + 21st.dev Border-Beam Bento Showcase -->
+<section class="supahero-shell reveal-up">
   <div class="row align-items-center g-4">
     <div class="col-lg-7">
       <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
         <span class="hero-eyebrow">
-          <i class="fa-solid fa-sparkles"></i> Spatial Hospitality 2.0
+          <i class="fa-solid fa-sparkles"></i> Next-Gen Spatial Hospitality
         </span>
         <span class="badge rounded-pill spatial-badge-info px-3 py-1">
-          <%= arr.length %> <%= arr.length === 1 ? 'Live Stay' : 'Live Stays' %>
+          <%= arr.length %> <%= arr.length === 1 ? 'Stay' : 'Stays' %> &middot; <%= uniqueCountries || 1 %>+ Destinations
         </span>
       </div>
 
-      <h1 class="display-5 fw-bold mt-2 mb-3" style="letter-spacing: -0.035em; line-height: 1.1;">
-        Discover stays framed in <span class="text-gradient">depth &amp; serenity</span>
+      <h1 class="supahero-headline mb-3">
+        Stays designed in <span class="text-gradient">depth, light &amp; motion</span>
       </h1>
 
-      <p class="text-spatial-secondary mb-3 fs-6" style="max-width: 560px;">
-        Glass-walled cliffside villas, alpine chalets, and curated city lofts — explored on spatial maps with instant night pricing.
+      <p class="text-spatial-secondary mb-3 fs-6" style="max-width: 560px; line-height: 1.65;">
+        Explore architectural villas, cliffside retreats, and boutique city lofts with live interactive maps, instant night calculations, and personal travel profiles.
       </p>
 
       <!-- Quick Destination Chips -->
@@ -49,43 +50,50 @@
 
       <!-- CTA Gallery Action Bar + Social Proof -->
       <div class="d-flex flex-wrap align-items-center gap-3">
-        <a href="#stays-grid" class="btn btn-spatial px-4">
-          <i class="fa-solid fa-compass me-1"></i> Explore Stays
+        <a href="#stays-grid" class="cta-glow-pill">
+          <i class="fa-solid fa-compass"></i> Explore Stays <i class="fa-solid fa-arrow-down small"></i>
         </a>
         <% if (currentUser) { %>
-          <a href="/listings/new" class="btn btn-glass">
+          <a href="/listings/new" class="btn btn-glass py-2 px-3">
             <i class="fa-solid fa-plus me-1"></i> Host Your Space
           </a>
         <% } else { %>
-          <a href="/signup" class="btn btn-glass">
+          <a href="/signup" class="btn btn-glass py-2 px-3">
             <i class="fa-regular fa-user me-1"></i> Join StayNest
           </a>
         <% } %>
 
         <div class="d-flex align-items-center gap-2 ms-sm-2">
           <div class="avatar-stack" aria-hidden="true">
-            <span style="background:linear-gradient(135deg,#ff385c,#f97316);">A</span>
-            <span style="background:linear-gradient(135deg,#6366f1,#22d3ee);">S</span>
-            <span style="background:linear-gradient(135deg,#10b981,#0ea5e9);">R</span>
+            <span style="background:linear-gradient(135deg,#ff385c,#f97316);">S</span>
+            <span style="background:linear-gradient(135deg,#6366f1,#22d3ee);">A</span>
+            <span style="background:linear-gradient(135deg,#10b981,#0ea5e9);">C</span>
           </div>
-          <span class="text-spatial-muted small fw-medium">Curated hosts worldwide</span>
+          <span class="text-spatial-muted small fw-medium">Trusted hosts &amp; guests</span>
         </div>
       </div>
     </div>
 
-    <!-- Floating Bento Showcase Card -->
+    <!-- 21st.dev Border-Beam Bento Showcase -->
     <div class="col-lg-5">
-      <div class="hero-bento-stack">
-        <span class="hero-float-chip">
-          <i class="fa-solid fa-star text-warning me-1"></i> Spatial Featured
-        </span>
-        <% if (featuredStay) { %>
-          <a href="/listings/<%= featuredStay._id %>" class="text-decoration-none d-block hero-bento-main">
-            <img
-              src="<%= featuredStay.image && featuredStay.image.url ? featuredStay.image.url : 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80' %>"
-              alt="<%= featuredStay.title %>"
-            />
-            <div class="hero-bento-caption d-flex justify-content-between align-items-center gap-2">
+      <div class="border-beam-wrap">
+        <div class="border-beam-inner p-3">
+          <% if (featuredStay) { %>
+            <a href="/listings/<%= featuredStay._id %>" class="text-decoration-none d-block position-relative rounded-4 overflow-hidden mb-3">
+              <img
+                src="<%= featuredStay.image && featuredStay.image.url ? featuredStay.image.url : 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80' %>"
+                alt="<%= featuredStay.title %>"
+                style="width:100%;height:215px;object-fit:cover;display:block;"
+              />
+              <div class="listing-media-overlay"></div>
+              <span class="listing-badge-top">
+                <i class="fa-solid fa-crown text-warning me-1"></i> Featured Spotlight
+              </span>
+              <span class="listing-price-float">
+                &#8377;<%= featuredStay.price ? featuredStay.price.toLocaleString("en-IN") : "N/A" %>/night
+              </span>
+            </a>
+            <div class="d-flex justify-content-between align-items-center gap-2 mb-3 px-1">
               <div class="text-truncate">
                 <div class="fw-bold text-white text-truncate"><%= featuredStay.title %></div>
                 <div class="text-spatial-muted small text-truncate">
@@ -93,19 +101,27 @@
                   <%= featuredStay.location %><%= featuredStay.country ? ', ' + featuredStay.country : '' %>
                 </div>
               </div>
-              <span class="badge rounded-pill spatial-badge-info px-3 py-2 flex-shrink-0">
-                &#8377;<%= featuredStay.price ? featuredStay.price.toLocaleString("en-IN") : "N/A" %>/nt
-              </span>
+              <a href="/listings/<%= featuredStay._id %>/book" class="btn btn-spatial btn-sm px-3 flex-shrink-0">
+                Reserve
+              </a>
             </div>
-          </a>
-        <% } else { %>
-          <div class="glass-panel-strong p-4 rounded-4">
-            <div class="small text-spatial-muted fw-semibold text-uppercase mb-2">Spatial Discovery</div>
-            <p class="text-spatial-secondary mb-0">
-              Verified stays, interactive maps, and personalized traveler profiles.
-            </p>
+          <% } %>
+
+          <div class="row g-2">
+            <div class="col-6">
+              <div class="bento-stat-tile">
+                <div class="text-spatial-muted" style="font-size:0.72rem;">INSTANT BOOKING</div>
+                <div class="fw-bold text-white small mt-1"><i class="fa-solid fa-bolt text-warning me-1"></i> Live Night Math</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="bento-stat-tile">
+                <div class="text-spatial-muted" style="font-size:0.72rem;">SPATIAL MAPS</div>
+                <div class="fw-bold text-white small mt-1"><i class="fa-solid fa-map-pin text-info me-1"></i> Auto Geocoded</div>
+              </div>
+            </div>
           </div>
-        <% } %>
+        </div>
       </div>
     </div>
   </div>

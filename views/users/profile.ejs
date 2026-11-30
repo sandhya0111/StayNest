@@ -16,17 +16,19 @@
 %>
 
 <!-- Spatial Profile Hero Card -->
-<section class="glass-panel-strong p-4 p-md-5 mb-4">
+<section class="glass-panel-strong p-4 p-md-5 mb-4 reveal-up">
   <div class="row align-items-center g-4">
     <div class="col-lg-8">
       <div class="d-flex flex-column flex-sm-row align-items-sm-center gap-4">
-        <% if (avatarUrl) { %>
-          <img src="<%= avatarUrl %>" alt="<%= displayName %>" class="profile-avatar-xl" />
-        <% } else { %>
-          <div class="profile-avatar-xl">
-            <%= displayName.charAt(0).toUpperCase() %>
-          </div>
-        <% } %>
+        <div class="profile-ring-animated align-self-start align-self-sm-center">
+          <% if (avatarUrl) { %>
+            <img src="<%= avatarUrl %>" alt="<%= displayName %>" class="profile-avatar-xl" />
+          <% } else { %>
+            <div class="profile-avatar-xl">
+              <%= displayName.charAt(0).toUpperCase() %>
+            </div>
+          <% } %>
+        </div>
 
         <div>
           <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
@@ -67,12 +69,12 @@
 </section>
 
 <!-- Spatial KPI Strip -->
-<section class="row g-3 mb-4">
+<section class="row g-3 mb-4 reveal-up">
   <div class="col-md-4">
     <div class="glass-panel p-4 d-flex align-items-center justify-content-between">
       <div>
         <div class="text-spatial-muted small fw-semibold text-uppercase">Stays Hosted</div>
-        <div class="display-6 fw-bold text-white mt-1"><%= myListings.length %></div>
+        <div class="display-6 fw-bold text-white mt-1" data-count-to="<%= myListings.length %>"><%= myListings.length %></div>
       </div>
       <div class="brand-orb" style="width:48px;height:48px;">
         <i class="fa-solid fa-house"></i>
@@ -84,7 +86,7 @@
     <div class="glass-panel p-4 d-flex align-items-center justify-content-between">
       <div>
         <div class="text-spatial-muted small fw-semibold text-uppercase">Trips Booked</div>
-        <div class="display-6 fw-bold text-white mt-1"><%= myBookings.length %></div>
+        <div class="display-6 fw-bold text-white mt-1" data-count-to="<%= myBookings.length %>"><%= myBookings.length %></div>
       </div>
       <div class="brand-orb" style="width:48px;height:48px;background:linear-gradient(135deg,#6366f1,#22d3ee);">
         <i class="fa-regular fa-calendar-check"></i>
@@ -96,7 +98,7 @@
     <div class="glass-panel p-4 d-flex align-items-center justify-content-between">
       <div>
         <div class="text-spatial-muted small fw-semibold text-uppercase">Reviews Shared</div>
-        <div class="display-6 fw-bold text-white mt-1"><%= myReviews.length %></div>
+        <div class="display-6 fw-bold text-white mt-1" data-count-to="<%= myReviews.length %>"><%= myReviews.length %></div>
       </div>
       <div class="brand-orb" style="width:48px;height:48px;background:linear-gradient(135deg,#f59e0b,#ef4444);">
         <i class="fa-solid fa-star"></i>
