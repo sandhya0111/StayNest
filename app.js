@@ -82,7 +82,13 @@ app.use((req, res, next) => {
   res.locals.currentUser = req.user;
   res.locals.searchQuery = req.query.q || "";
   res.locals.activeCategory = req.query.category || "Trending";
-  res.locals.mapToken = process.env.MAP_TOKEN || process.env.MAPBOX_TOKEN || "";
+  res.locals.mapToken =
+    process.env.MAP_TOKEN ||
+    process.env.MAPBOX_TOKEN ||
+    process.env.MAPBOX_ACCESS_TOKEN ||
+    process.env.MAP_ACCESS_TOKEN ||
+    process.env.MAPBOX_API_KEY ||
+    "";
   next();
 });
 

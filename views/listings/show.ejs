@@ -310,76 +310,89 @@
     const placeQuery = <%- JSON.stringify(((hotel.location || '') + ', ' + (hotel.country || '')).trim()) %>;
     const popupTitle = <%- JSON.stringify(hotel.title || 'StayNest Property') %>;
     const popupLocation = <%- JSON.stringify(hotel.location || '') %>;
-    const defaultCoords = [77.1025, 28.7041];
-    let coords = defaultCoords;
-
+    const defaultCoords = [77.1025, 28.7041]; // [lng, lat]
     const popupHtml = `<div style="color:#141414;font-family:inherit;padding:2px 4px;"><strong>${popupTitle.replace(/</g, '&lt;')}</strong><br><small>${popupLocation.replace(/</g, '&lt;')}</small></div>`;
 
+    function initLeafletMap(initialCoords) {
+      if (typeof L === "undefined") return;
+      const mapEl = document.getElementById("map");
+      if (!mapEl) return;
+      mapEl.innerHTML = "";
+      const lMap = L.map("map", { scrollWheelZoom: false }).setView([initialCoords[1], initialCoords[0]], 11);
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: "&copy; OpenStreetMap contributors",
+      }).addTo(lMap);
+
+      const marker = L.circleMarker([initialCoords[1], initialCoords[0]], {
+        radius: 10,
+        fillColor: "#e84838",
+        color: "#ffffff",
+        weight: 3,
+        opacity: 1,
+        fillOpacity: 1,
+      }).addTo(lMap);
+      marker.bindPopup(popupHtml).openPopup();
+
+      if (placeQuery && placeQuery !== ",") {
+        fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(placeQuery)}`)
+          .then((r) => r.json())
+          .then((data) => {
+            if (Array.isArray(data) && data.length > 0) {
+              const lat = parseFloat(data[0].lat);
+              const lon = parseFloat(data[0].lon);
+              if (!isNaN(lat) && !isNaN(lon)) {
+                lMap.setView([lat, lon], 11);
+                marker.setLatLng([lat, lon]).openPopup();
+              }
+            }
+          })
+          .catch(() => {});
+      }
+    }
+
     if (mapToken && typeof mapboxgl !== "undefined") {
-      mapboxgl.accessToken = mapToken;
-
       try {
-        if (placeQuery && placeQuery !== ",") {
-          const geoResp = await fetch(
-            `https://api.mapbox.com/geocoding/v5/mapbox.places/${encodeURIComponent(placeQuery)}.json?access_token=${encodeURIComponent(mapToken)}&limit=1`
-          );
-          const geoData = await geoResp.json();
-          if (geoData && Array.isArray(geoData.features) && geoData.features.length > 0) {
-            coords = geoData.features[0].center;
+        mapboxgl.accessToken = mapToken;
+        const map = new mapboxgl.Map({
+          container: "map",
+          style: "mapbox://styles/mapbox/streets-v12",
+          center: defaultCoords,
+          zoom: 10.5,
+        });
+        map.addControl(new mapboxgl.NavigationControl(), "top-right");
+
+        const marker = new mapboxgl.Marker({ color: "#e84838" })
+          .setLngLat(defaultCoords)
+          .setPopup(new mapboxgl.Popup({ offset: 25 }).setHTML(popupHtml))
+          .addTo(map);
+
+        let fellBack = false;
+        map.on("error", () => {
+          if (!fellBack) {
+            fellBack = true;
+            try { map.remove(); } catch (_) {}
+            initLeafletMap(defaultCoords);
           }
-        }
-      } catch (_) {}
+        });
 
-      const map = new mapboxgl.Map({
-        container: "map",
-        style: "mapbox://styles/mapbox/streets-v12",
-        center: coords,
-        zoom: 10.5,
-      });
-
-      map.addControl(new mapboxgl.NavigationControl(), "top-right");
-
-      new mapboxgl.Marker({ color: "#e84838" })
-        .setLngLat(coords)
-        .setPopup(new mapboxgl.Popup({ offset: 25 }).setHTML(popupHtml))
-        .addTo(map);
-    } else if (typeof maplibregl !== "undefined") {
-      try {
         if (placeQuery && placeQuery !== ",") {
-          const resp = await fetch(
-            `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(placeQuery)}`
-          );
-          const data = await resp.json();
-          if (Array.isArray(data) && data.length > 0) {
-            coords = [parseFloat(data[0].lon), parseFloat(data[0].lat)];
-          }
+          fetch(`https://api.mapbox.com/geocoding/v5/mapbox.places/${encodeURIComponent(placeQuery)}.json?access_token=${encodeURIComponent(mapToken)}&limit=1`)
+            .then((r) => r.json())
+            .then((geoData) => {
+              if (!fellBack && geoData && Array.isArray(geoData.features) && geoData.features.length > 0) {
+                const c = geoData.features[0].center;
+                map.flyTo({ center: c, zoom: 11 });
+                marker.setLngLat(c);
+              }
+            })
+            .catch(() => {});
         }
-      } catch (_) {}
-
-      const map = new maplibregl.Map({
-        style: {
-          version: 8,
-          sources: {
-            osm: {
-              type: "raster",
-              tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
-              tileSize: 256,
-              attribution: "&copy; OpenStreetMap contributors",
-            },
-          },
-          layers: [{ id: "osm", type: "raster", source: "osm" }],
-        },
-        center: coords,
-        zoom: 10.5,
-        container: "map",
-      });
-
-      map.addControl(new maplibregl.NavigationControl(), "top-right");
-
-      new maplibregl.Marker({ color: "#e84838" })
-        .setLngLat(coords)
-        .setPopup(new maplibregl.Popup({ offset: 25 }).setHTML(popupHtml))
-        .addTo(map);
+      } catch (_) {
+        initLeafletMap(defaultCoords);
+      }
+    } else {
+      initLeafletMap(defaultCoords);
     }
   })();
 </script>
