@@ -2,31 +2,31 @@
 
 <div class="row justify-content-center my-4">
   <div class="col-lg-8">
-    <div class="glass-panel-strong p-4 p-md-5">
-      <span class="hero-eyebrow mb-2">
-        <i class="fa-solid fa-shield-halved"></i> StayNest Legal
+    <div class="ed-panel p-4 p-md-5">
+      <span class="ed-hero-eyebrow mb-2">
+        <span class="ed-hero-dot"></span> StayNest Legal
       </span>
-      <h1 class="h2 fw-bold mt-2 mb-3">
+      <h1 class="font-serif-display display-5 mt-2 mb-3">
         <%= pageType === 'privacy' ? 'Privacy Policy' : 'Terms of Service' %>
       </h1>
 
       <% if (pageType === 'privacy') { %>
-        <p class="text-spatial-secondary">
+        <p class="text-secondary">
           StayNest respects your privacy. Account details such as your username, email, profile bio, and booking history are used solely to power your stays, host listings, and guest reviews.
         </p>
-        <p class="text-spatial-muted mb-4">
+        <p class="text-muted mb-4">
           Uploaded property and avatar images are stored via Cloudinary. Session cookies are encrypted and stored securely in MongoDB.
         </p>
       <% } else { %>
-        <p class="text-spatial-secondary">
+        <p class="text-secondary">
           By hosting or booking a property on StayNest, you agree to provide accurate listing descriptions, honor confirmed check-in and check-out dates, and maintain respectful community reviews.
         </p>
-        <p class="text-spatial-muted mb-4">
+        <p class="text-muted mb-4">
           Estimated totals shown during booking represent nightly rates multiplied by selected nights; applicable local taxes may apply.
         </p>
       <% } %>
 
-      <a href="/listings" class="btn btn-spatial">Back to StayNest</a>
+      <a href="/listings" class="btn btn-ed-primary">Back to StayNest</a>
     </div>
   </div>
 </div>

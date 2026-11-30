@@ -17,13 +17,13 @@
 
 <div class="row justify-content-center my-3">
   <div class="col-lg-7 col-md-9">
-    <div class="glass-panel-strong p-4 p-md-5">
+    <div class="ed-panel p-4 p-md-5">
       <div class="mb-4">
-        <span class="hero-eyebrow mb-2">
-          <i class="fa-solid fa-house-medical"></i> Host on StayNest
+        <span class="ed-hero-eyebrow mb-2">
+          <span class="ed-hero-dot"></span> Host on StayNest
         </span>
-        <h2 class="fw-bold mt-2 mb-1">Register Your Stay</h2>
-        <p class="text-spatial-muted small mb-0">Share your space with travelers looking for unforgettable environments.</p>
+        <h2 class="font-serif-display display-6 mt-2 mb-1">Register Your Stay</h2>
+        <p class="text-muted small mb-0">Share your space with travelers seeking thoughtful environments.</p>
       </div>
 
       <form method="POST" action="/listings" class="needs-validation" enctype="multipart/form-data" novalidate>
@@ -31,7 +31,7 @@
           <label for="title" class="form-label">Property Title</label>
           <input
             name="listing[title]"
-            placeholder="e.g., Glass Cliff Villa Overlooking the Bay"
+            placeholder="e.g., Sunlit Cliff Villa Overlooking the Bay"
             type="text"
             id="title"
             class="form-control"
@@ -92,9 +92,9 @@
         </div>
 
         <div class="d-flex justify-content-between align-items-center gap-2">
-          <a href="/listings" class="btn btn-glass">Cancel</a>
-          <button class="btn btn-spatial px-4" type="submit">
-            <i class="fa-solid fa-plus me-1"></i> Publish Stay
+          <a href="/listings" class="btn btn-ed-outline">Cancel</a>
+          <button class="btn btn-ed-primary px-4" type="submit">
+            <i class="fa-solid fa-plus"></i> Publish Stay
           </button>
         </div>
       </form>

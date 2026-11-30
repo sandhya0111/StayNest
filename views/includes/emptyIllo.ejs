@@ -3,28 +3,21 @@
 %>
 <div class="mx-auto mb-3 d-inline-flex align-items-center justify-content-center" style="width:128px;height:128px;">
   <svg viewBox="0 0 140 140" width="128" height="128" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <defs>
-      <linearGradient id="snGrad" x1="20" y1="20" x2="120" y2="120" gradientUnits="userSpaceOnUse">
-        <stop stop-color="#ff385c"/>
-        <stop offset="0.55" stop-color="#6366f1"/>
-        <stop offset="1" stop-color="#22d3ee"/>
-      </linearGradient>
-    </defs>
-    <circle cx="70" cy="70" r="54" fill="url(#snGrad)" fill-opacity="0.14" class="illo-pulse"/>
-    <circle cx="70" cy="70" r="42" stroke="url(#snGrad)" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="5 5"/>
+    <circle cx="70" cy="70" r="52" fill="#EDE9E0" class="illo-pulse"/>
+    <circle cx="70" cy="70" r="42" stroke="#E84838" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="5 5"/>
     <g class="illo-float">
       <% if (kind === 'trips') { %>
-        <rect x="42" y="46" width="56" height="44" rx="12" fill="rgba(255,255,255,0.08)" stroke="url(#snGrad)" stroke-width="2.4"/>
-        <path d="M56 46v-6a6 6 0 0 1 6-6h16a6 6 0 0 1 6 6v6" stroke="#f8fafc" stroke-width="2.2" stroke-linecap="round"/>
-        <path d="M56 64h28M56 75h18" stroke="#67e8f9" stroke-width="2.4" stroke-linecap="round"/>
+        <rect x="42" y="46" width="56" height="44" rx="12" fill="#FFFFFF" stroke="#141414" stroke-width="2.4"/>
+        <path d="M56 46v-6a6 6 0 0 1 6-6h16a6 6 0 0 1 6 6v6" stroke="#E84838" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M56 64h28M56 75h18" stroke="#141414" stroke-width="2.2" stroke-linecap="round"/>
       <% } else if (kind === 'error') { %>
-        <circle cx="70" cy="70" r="24" fill="rgba(255,56,92,0.16)" stroke="#ff385c" stroke-width="2.4"/>
-        <path d="M70 57v15" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="70" cy="81" r="2.2" fill="#f8fafc"/>
+        <circle cx="70" cy="70" r="24" fill="#FFFFFF" stroke="#E84838" stroke-width="2.4"/>
+        <path d="M70 57v15" stroke="#141414" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="70" cy="81" r="2.4" fill="#E84838"/>
       <% } else { %>
-        <path d="M40 72 70 46l30 26v24a6 6 0 0 1-6 6H46a6 6 0 0 1-6-6V72Z" fill="rgba(255,255,255,0.08)" stroke="url(#snGrad)" stroke-width="2.4" stroke-linejoin="round"/>
-        <path d="M62 102V82a8 8 0 0 1 16 0v20" stroke="#67e8f9" stroke-width="2.2"/>
-        <circle cx="98" cy="44" r="7" fill="#ff385c" fill-opacity="0.85"/>
+        <path d="M40 72 70 46l30 26v24a6 6 0 0 1-6 6H46a6 6 0 0 1-6-6V72Z" fill="#FFFFFF" stroke="#141414" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M62 102V82a8 8 0 0 1 16 0v20" stroke="#E84838" stroke-width="2.2"/>
+        <circle cx="98" cy="44" r="7" fill="#E84838"/>
       <% } %>
     </g>
   </svg>

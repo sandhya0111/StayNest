@@ -19,108 +19,104 @@
   const uniqueCountries = new Set((arr || []).map((item) => item.country).filter(Boolean)).size;
 %>
 
-<!-- Supahero + 21st.dev Border-Beam Bento Showcase -->
-<section class="supahero-shell reveal-up">
-  <div class="row align-items-center g-4">
+<!-- Supahero Architectural Split + ThreeUI 3D Interactive Stage -->
+<section class="py-3 py-md-4 mb-4 reveal-up">
+  <div class="row align-items-center g-4 g-lg-5">
     <div class="col-lg-7">
       <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
-        <span class="hero-eyebrow">
-          <i class="fa-solid fa-sparkles"></i> Next-Gen Spatial Hospitality
+        <span class="ed-hero-eyebrow">
+          <span class="ed-hero-dot"></span> Editorial Stays &middot; 2026
         </span>
-        <span class="badge rounded-pill spatial-badge-info px-3 py-1">
-          <%= arr.length %> <%= arr.length === 1 ? 'Stay' : 'Stays' %> &middot; <%= uniqueCountries || 1 %>+ Destinations
+        <span class="font-mono-meta small text-muted">
+          <%= arr.length %> STAYS / <%= uniqueCountries || 1 %>+ DESTINATIONS
         </span>
       </div>
 
-      <h1 class="supahero-headline mb-3">
-        Stays designed in <span class="text-gradient">depth, light &amp; motion</span>
+      <h1 class="ed-hero-title mb-3">
+        Find your next <em>quiet sanctuary.</em>
       </h1>
 
-      <p class="text-spatial-secondary mb-3 fs-6" style="max-width: 560px; line-height: 1.65;">
-        Explore architectural villas, cliffside retreats, and boutique city lofts with live interactive maps, instant night calculations, and personal travel profiles.
+      <p class="text-secondary fs-6 mb-4" style="max-width: 540px; line-height: 1.7;">
+        Handpicked coastal cottages, alpine chalets, and architectural lofts — built for calm discovery, transparent pricing, and instant stays.
       </p>
 
-      <!-- Quick Destination Chips -->
+      <!-- Hero Search & Quick Chips -->
+      <form action="/listings" method="GET" class="ed-search-pill mb-3" style="max-width: 520px; padding: 0.35rem 0.4rem 0.35rem 1.2rem;">
+        <input
+          type="search"
+          name="q"
+          value="<%= currentQuery %>"
+          class="ed-search-input"
+          placeholder="Where would you like to wake up?"
+          aria-label="Search destination"
+        />
+        <button type="submit" class="btn btn-ed-primary py-2 px-4 flex-shrink-0">
+          Search <i class="fa-solid fa-arrow-right ms-1"></i>
+        </button>
+      </form>
+
       <div class="d-flex flex-wrap gap-2 mb-4">
-        <a href="/listings?category=Beach" class="quick-chip"><i class="fa-solid fa-umbrella-beach text-info"></i> Beachfront</a>
-        <a href="/listings?category=Mountains" class="quick-chip"><i class="fa-solid fa-mountain text-warning"></i> Mountains</a>
-        <a href="/listings?category=Iconic+cities" class="quick-chip"><i class="fa-solid fa-city text-danger"></i> Iconic Cities</a>
-        <a href="/listings?category=Pools" class="quick-chip"><i class="fa-solid fa-water-ladder text-info"></i> Luxe Pools</a>
+        <a href="/listings?category=Beach" class="quick-chip">Beachfront</a>
+        <a href="/listings?category=Mountains" class="quick-chip">Mountains</a>
+        <a href="/listings?category=Iconic+cities" class="quick-chip">Iconic Cities</a>
+        <a href="/listings?category=Castles" class="quick-chip">Historic Villas</a>
       </div>
 
-      <!-- CTA Gallery Action Bar + Social Proof -->
+      <!-- CTA Gallery Actions -->
       <div class="d-flex flex-wrap align-items-center gap-3">
-        <a href="#stays-grid" class="cta-glow-pill">
-          <i class="fa-solid fa-compass"></i> Explore Stays <i class="fa-solid fa-arrow-down small"></i>
+        <a href="#stays-grid" class="btn btn-ed-accent">
+          Explore Collection <i class="fa-solid fa-arrow-down ms-1"></i>
         </a>
         <% if (currentUser) { %>
-          <a href="/listings/new" class="btn btn-glass py-2 px-3">
-            <i class="fa-solid fa-plus me-1"></i> Host Your Space
+          <a href="/listings/new" class="btn btn-ed-outline">
+            <i class="fa-solid fa-plus"></i> Host a Stay
           </a>
         <% } else { %>
-          <a href="/signup" class="btn btn-glass py-2 px-3">
-            <i class="fa-regular fa-user me-1"></i> Join StayNest
+          <a href="/signup" class="btn btn-ed-outline">
+            Create Member Profile
           </a>
         <% } %>
-
-        <div class="d-flex align-items-center gap-2 ms-sm-2">
-          <div class="avatar-stack" aria-hidden="true">
-            <span style="background:linear-gradient(135deg,#ff385c,#f97316);">S</span>
-            <span style="background:linear-gradient(135deg,#6366f1,#22d3ee);">A</span>
-            <span style="background:linear-gradient(135deg,#10b981,#0ea5e9);">C</span>
-          </div>
-          <span class="text-spatial-muted small fw-medium">Trusted hosts &amp; guests</span>
-        </div>
       </div>
     </div>
 
-    <!-- 21st.dev Border-Beam Bento Showcase -->
+    <!-- Contrasting Obsidian 3D Three.js Stage -->
     <div class="col-lg-5">
-      <div class="border-beam-wrap">
-        <div class="border-beam-inner p-3">
+      <div class="three-stage-card">
+        <div id="threeHeroCanvas" aria-hidden="true"></div>
+
+        <div class="three-stage-overlay d-flex justify-content-between align-items-center">
+          <span class="badge rounded-pill font-mono-meta px-3 py-2" style="background: rgba(255,255,255,0.1); color: #faf8f5; border: 1px solid rgba(255,255,255,0.16);">
+            3D GLOBE &middot; INTERACTIVE
+          </span>
+          <span class="font-mono-meta small" style="color: #c89b54;">DRAG / MOVE</span>
+        </div>
+
+        <div class="three-stage-overlay mt-auto pt-5">
           <% if (featuredStay) { %>
-            <a href="/listings/<%= featuredStay._id %>" class="text-decoration-none d-block position-relative rounded-4 overflow-hidden mb-3">
+            <div class="floating-stay-pill d-flex align-items-center gap-3">
               <img
-                src="<%= featuredStay.image && featuredStay.image.url ? featuredStay.image.url : 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80' %>"
+                src="<%= featuredStay.image && featuredStay.image.url ? featuredStay.image.url : 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=400&q=80' %>"
                 alt="<%= featuredStay.title %>"
-                style="width:100%;height:215px;object-fit:cover;display:block;"
+                class="rounded-3 flex-shrink-0"
+                style="width:68px;height:68px;object-fit:cover;"
               />
-              <div class="listing-media-overlay"></div>
-              <span class="listing-badge-top">
-                <i class="fa-solid fa-crown text-warning me-1"></i> Featured Spotlight
-              </span>
-              <span class="listing-price-float">
-                &#8377;<%= featuredStay.price ? featuredStay.price.toLocaleString("en-IN") : "N/A" %>/night
-              </span>
-            </a>
-            <div class="d-flex justify-content-between align-items-center gap-2 mb-3 px-1">
-              <div class="text-truncate">
+              <div class="flex-grow-1 text-truncate">
+                <div class="font-mono-meta" style="font-size:0.68rem;color:#c89b54;">SPOTLIGHT STAY</div>
                 <div class="fw-bold text-white text-truncate"><%= featuredStay.title %></div>
-                <div class="text-spatial-muted small text-truncate">
-                  <i class="fa-solid fa-location-dot text-danger me-1"></i>
-                  <%= featuredStay.location %><%= featuredStay.country ? ', ' + featuredStay.country : '' %>
+                <div class="small" style="color:#a8a29e;">
+                  <%= featuredStay.location %> &middot; &#8377;<%= featuredStay.price ? featuredStay.price.toLocaleString("en-IN") : "N/A" %>/nt
                 </div>
               </div>
-              <a href="/listings/<%= featuredStay._id %>/book" class="btn btn-spatial btn-sm px-3 flex-shrink-0">
-                Reserve
+              <a href="/listings/<%= featuredStay._id %>" class="btn btn-ed-accent btn-sm px-3 flex-shrink-0">
+                View
               </a>
             </div>
+          <% } else { %>
+            <div class="floating-stay-pill">
+              <div class="font-mono-meta small" style="color:#c89b54;">STAYNEST GLOBAL</div>
+              <div class="fw-semibold text-white">Architectural stays across continents</div>
+            </div>
           <% } %>
-
-          <div class="row g-2">
-            <div class="col-6">
-              <div class="bento-stat-tile">
-                <div class="text-spatial-muted" style="font-size:0.72rem;">INSTANT BOOKING</div>
-                <div class="fw-bold text-white small mt-1"><i class="fa-solid fa-bolt text-warning me-1"></i> Live Night Math</div>
-              </div>
-            </div>
-            <div class="col-6">
-              <div class="bento-stat-tile">
-                <div class="text-spatial-muted" style="font-size:0.72rem;">SPATIAL MAPS</div>
-                <div class="fw-bold text-white small mt-1"><i class="fa-solid fa-map-pin text-info me-1"></i> Auto Geocoded</div>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </div>
@@ -128,7 +124,7 @@
 </section>
 
 <!-- Neat Icons Category & Tax Filter Dock -->
-<div class="filter-dock">
+<div class="ed-filter-dock">
   <div class="d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center justify-content-between gap-2">
     <div class="filter-scroll-wrapper flex-grow-1">
       <% for (const catName of categories) { %>
@@ -150,12 +146,12 @@
 
     <div class="d-flex align-items-center justify-content-end gap-2">
       <% if (currentQuery || (selectedCat && selectedCat !== "Trending")) { %>
-        <a href="/listings" class="btn btn-glass btn-sm py-2 px-3">
-          <i class="fa-solid fa-xmark me-1"></i> Reset
+        <a href="/listings" class="btn btn-ed-outline btn-sm py-2 px-3">
+          <i class="fa-solid fa-xmark"></i> Reset
         </a>
       <% } %>
       <div class="tax-toggle-pill">
-        <label class="form-check-label small fw-semibold text-spatial-secondary mb-0" for="amazingTaxSwitch">
+        <label class="form-check-label small fw-semibold mb-0" for="amazingTaxSwitch">
           Total after 18% tax
         </label>
         <div class="form-check form-switch m-0">
@@ -168,32 +164,32 @@
 
 <% if (currentQuery) { %>
   <div class="mb-3 d-flex align-items-center justify-content-between flex-wrap gap-2">
-    <p class="mb-0 text-spatial-secondary">
-      Showing results for <span class="text-white fw-bold">"<%= currentQuery %>"</span>
+    <p class="mb-0 text-secondary">
+      Showing results for <strong class="text-dark">"<%= currentQuery %>"</strong>
       <% if (selectedCat && selectedCat !== "Trending") { %>
-        in <span class="text-info fw-semibold"><%= selectedCat %></span>
+        in <strong class="text-danger"><%= selectedCat %></strong>
       <% } %>
     </p>
   </div>
 <% } %>
 
-<!-- Spatial Listings Grid -->
+<!-- Editorial Listings Grid -->
 <section id="stays-grid">
   <% if (arr.length === 0) { %>
-    <div class="glass-panel p-5 text-center my-4 reveal-up">
+    <div class="ed-panel p-5 text-center my-4 reveal-up">
       <%- include("../includes/emptyIllo.ejs", { illoType: "search" }) %>
-      <h3 class="fw-bold mb-2">No stays matched your filter</h3>
-      <p class="text-spatial-muted mb-4">
+      <h3 class="font-serif-display display-6 mb-2">No stays matched your filter</h3>
+      <p class="text-muted mb-4">
         Try clearing your search or switching to another destination category.
       </p>
-      <a href="/listings" class="btn btn-spatial px-4">Show All Stays</a>
+      <a href="/listings" class="btn btn-ed-primary px-4">Show All Stays</a>
     </div>
   <% } else { %>
     <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-      <% for (let el of arr) { %>
+      <% arr.forEach((el, idx) => { %>
         <% const basePrice = Number(el.price) || 0; %>
         <div class="col reveal-up">
-          <article class="spatial-card h-100 d-flex flex-column">
+          <article class="ed-card h-100 d-flex flex-column">
             <div class="listing-media-wrap">
               <a href="/listings/<%= el._id %>" class="d-block w-100 h-100 text-decoration-none">
                 <img
@@ -201,7 +197,6 @@
                   alt="<%= el.title %>"
                   loading="lazy"
                 />
-                <div class="listing-media-overlay"></div>
               </a>
               <span class="listing-badge-top">
                 <i class="fa-solid fa-location-dot text-danger me-1"></i>
@@ -217,40 +212,37 @@
                 <i class="fa-regular fa-heart"></i>
               </button>
               <span class="listing-price-float" data-base-price="<%= basePrice %>">
-                &#8377; <span class="price-val"><%= basePrice ? basePrice.toLocaleString("en-IN") : "N/A" %></span>
-                <span class="fw-normal text-spatial-secondary small">/night</span>
-                <span class="tax-info d-none text-info small fw-normal ms-1">(incl. 18% GST)</span>
+                &#8377;<span class="price-val"><%= basePrice ? basePrice.toLocaleString("en-IN") : "N/A" %></span><span class="fw-normal small opacity-75">/nt</span>
+                <span class="tax-info d-none small fw-normal ms-1" style="color:#c89b54;">(+18% GST)</span>
               </span>
             </div>
 
             <div class="p-3 pt-3 d-flex flex-column flex-grow-1">
               <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
-                <a href="/listings/<%= el._id %>" class="text-decoration-none text-white">
-                  <h5 class="fw-bold mb-0" style="font-size: 1.08rem;"><%= el.title %></h5>
+                <a href="/listings/<%= el._id %>" class="text-decoration-none text-dark">
+                  <h5 class="fw-bold mb-0" style="font-size: 1.06rem;"><%= el.title %></h5>
                 </a>
-                <% if (el.category) { %>
-                  <span class="badge rounded-pill spatial-badge fw-medium" style="font-size: 0.7rem;">
-                    <%= el.category %>
-                  </span>
-                <% } %>
+                <span class="font-mono-meta text-muted" style="font-size: 0.72rem;">
+                  #<%= String(idx + 1).padStart(2, '0') %>
+                </span>
               </div>
 
-              <p class="text-spatial-muted small line-clamp-2 mb-3 flex-grow-1">
+              <p class="text-muted small line-clamp-2 mb-3 flex-grow-1">
                 <%= el.description %>
               </p>
 
-              <div class="d-flex align-items-center justify-content-between gap-2 pt-2 border-top border-white border-opacity-10">
-                <a href="/listings/<%= el._id %>" class="btn btn-glass btn-sm px-3">
-                  Details <i class="fa-solid fa-arrow-right ms-1"></i>
+              <div class="d-flex align-items-center justify-content-between gap-2 pt-2 border-top">
+                <a href="/listings/<%= el._id %>" class="btn btn-ed-outline btn-sm px-3">
+                  Details
                 </a>
-                <a href="/listings/<%= el._id %>/book" class="btn btn-spatial btn-sm px-3">
-                  Book Now
+                <a href="/listings/<%= el._id %>/book" class="btn btn-ed-primary btn-sm px-3">
+                  Book Now <i class="fa-solid fa-arrow-right ms-1"></i>
                 </a>
               </div>
             </div>
           </article>
         </div>
-      <% } %>
+      <% }); %>
     </div>
   <% } %>
 </section>

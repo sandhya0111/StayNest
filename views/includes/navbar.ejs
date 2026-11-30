@@ -1,56 +1,50 @@
-<header class="spatial-nav-wrap">
-  <nav class="spatial-navbar navbar navbar-expand-lg navbar-dark">
-    <div class="container-fluid px-1 gap-2">
+<header class="ed-nav-wrap">
+  <nav class="ed-navbar navbar navbar-expand-lg navbar-light">
+    <div class="container-fluid px-0 gap-2">
 
-      <!-- Brand Logo + Name -->
+      <!-- Brand Logo + Wordmark -->
       <a class="brand-lockup" href="/listings">
-        <span class="brand-orb">
+        <span class="brand-mark">
           <i class="fa-regular fa-compass"></i>
         </span>
         <span class="brand-wordmark">Stay<span>Nest</span></span>
       </a>
 
       <!-- Desktop Center Search -->
-      <form class="spatial-search-bar d-none d-lg-flex mx-auto" role="search" action="/listings" method="GET">
+      <form class="ed-search-pill d-none d-lg-flex mx-auto" role="search" action="/listings" method="GET">
         <input
-          class="spatial-search-input"
+          class="ed-search-input"
           type="search"
           name="q"
           value="<%= typeof searchQuery !== 'undefined' ? searchQuery : '' %>"
-          placeholder="Search destinations, villas, cities..."
+          placeholder="Search cities, villas, mountains..."
           aria-label="Search destinations"
         >
         <span class="kbd-hint me-1">/</span>
-        <button class="spatial-search-btn" type="submit" aria-label="Search">
+        <button class="ed-search-btn" type="submit" aria-label="Search">
           <i class="fa-solid fa-magnifying-glass"></i>
         </button>
       </form>
 
       <!-- Mobile Drawer Trigger -->
       <button
-        class="btn btn-glass d-lg-none px-3 py-2"
+        class="btn btn-ed-outline d-lg-none px-3 py-2"
         type="button"
         data-bs-toggle="offcanvas"
-        data-bs-target="#spatialOffcanvas"
-        aria-controls="spatialOffcanvas"
+        data-bs-target="#edOffcanvas"
+        aria-controls="edOffcanvas"
         aria-label="Toggle navigation"
       >
         <i class="fa-solid fa-bars"></i>
       </button>
 
-      <!-- Desktop Navigation & Profile -->
+      <!-- Desktop Nav Links & Profile -->
       <div class="d-none d-lg-flex align-items-center gap-2">
-        <a class="spatial-nav-link" href="/listings">
-          <i class="fa-solid fa-earth-americas"></i> Explore
-        </a>
-        <a class="spatial-nav-link" href="/listings/new">
-          <i class="fa-solid fa-plus"></i> Host a Stay
-        </a>
+        <a class="ed-nav-link" href="/listings">Explore</a>
+        <a class="ed-nav-link" href="/listings/new">Host a Stay</a>
 
         <% if (currentUser) { %>
-          <a class="spatial-nav-link" href="/listings/my-bookings">
-            <i class="fa-regular fa-calendar-check"></i> My Bookings
-          </a>
+          <a class="ed-nav-link" href="/listings/my-bookings">My Bookings</a>
 
           <div class="dropdown">
             <button
@@ -69,25 +63,25 @@
               <span><%= currentUser.fullName || currentUser.username %></span>
             </button>
 
-            <ul class="dropdown-menu dropdown-menu-end spatial-dropdown-menu">
+            <ul class="dropdown-menu dropdown-menu-end ed-dropdown-menu">
               <li class="px-3 py-2">
-                <div class="fw-bold text-white small"><%= currentUser.fullName || currentUser.username %></div>
-                <div class="text-spatial-muted" style="font-size: 0.76rem;">@<%= currentUser.username %></div>
+                <div class="fw-bold small"><%= currentUser.fullName || currentUser.username %></div>
+                <div class="text-muted" style="font-size: 0.76rem;">@<%= currentUser.username %></div>
               </li>
               <li><hr class="dropdown-divider"></li>
               <li>
                 <a class="dropdown-item" href="/profile">
-                  <i class="fa-regular fa-user text-info"></i> My Profile
+                  <i class="fa-regular fa-user text-danger"></i> My Profile
                 </a>
               </li>
               <li>
                 <a class="dropdown-item" href="/listings/my-bookings">
-                  <i class="fa-regular fa-calendar-check text-success"></i> My Bookings
+                  <i class="fa-regular fa-calendar-check text-primary"></i> My Bookings
                 </a>
               </li>
               <li>
                 <a class="dropdown-item" href="/listings/new">
-                  <i class="fa-solid fa-house-medical text-warning"></i> Host a Stay
+                  <i class="fa-solid fa-plus text-success"></i> Host a Stay
                 </a>
               </li>
               <li><hr class="dropdown-divider"></li>
@@ -99,46 +93,47 @@
             </ul>
           </div>
         <% } else { %>
-          <a class="btn btn-glass btn-sm px-3 py-2" href="/login">Log in</a>
-          <a class="btn btn-spatial btn-sm px-3 py-2" href="/signup">Sign up</a>
+          <a class="btn btn-ed-outline btn-sm py-2 px-3" href="/login">Log in</a>
+          <a class="btn btn-ed-primary btn-sm py-2 px-3" href="/signup">Sign up</a>
         <% } %>
       </div>
     </div>
   </nav>
 </header>
 
-<!-- Mobile Spatial Offcanvas Menu -->
+<!-- Mobile Offcanvas Menu -->
 <div
-  class="offcanvas offcanvas-start spatial-offcanvas"
+  class="offcanvas offcanvas-start"
+  style="background: var(--bg-ivory);"
   tabindex="-1"
-  id="spatialOffcanvas"
-  aria-labelledby="spatialOffcanvasLabel"
+  id="edOffcanvas"
+  aria-labelledby="edOffcanvasLabel"
 >
-  <div class="offcanvas-header border-bottom border-secondary border-opacity-25">
-    <a class="brand-lockup" href="/listings" id="spatialOffcanvasLabel">
-      <span class="brand-orb"><i class="fa-regular fa-compass"></i></span>
+  <div class="offcanvas-header border-bottom">
+    <a class="brand-lockup" href="/listings" id="edOffcanvasLabel">
+      <span class="brand-mark"><i class="fa-regular fa-compass"></i></span>
       <span class="brand-wordmark">Stay<span>Nest</span></span>
     </a>
-    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
   </div>
 
   <div class="offcanvas-body d-flex flex-column gap-3">
-    <form class="spatial-search-bar w-100" role="search" action="/listings" method="GET">
+    <form class="ed-search-pill w-100" role="search" action="/listings" method="GET">
       <input
-        class="spatial-search-input"
+        class="ed-search-input"
         type="search"
         name="q"
         value="<%= typeof searchQuery !== 'undefined' ? searchQuery : '' %>"
         placeholder="Search destinations..."
         aria-label="Search destinations"
       >
-      <button class="spatial-search-btn" type="submit" aria-label="Search">
+      <button class="ed-search-btn" type="submit" aria-label="Search">
         <i class="fa-solid fa-magnifying-glass"></i>
       </button>
     </form>
 
     <% if (currentUser) { %>
-      <a href="/profile" class="glass-panel p-3 text-decoration-none d-flex align-items-center gap-3">
+      <a href="/profile" class="ed-panel p-3 text-decoration-none text-dark d-flex align-items-center gap-3">
         <% if (currentUser.avatar && currentUser.avatar.url) { %>
           <img src="<%= currentUser.avatar.url %>" alt="Avatar" class="avatar-chip" style="width:44px;height:44px;">
         <% } else { %>
@@ -147,25 +142,25 @@
           </span>
         <% } %>
         <div>
-          <div class="fw-bold text-white"><%= currentUser.fullName || currentUser.username %></div>
-          <div class="text-spatial-muted small">@<%= currentUser.username %> &middot; View Profile</div>
+          <div class="fw-bold"><%= currentUser.fullName || currentUser.username %></div>
+          <div class="text-muted small">@<%= currentUser.username %> &middot; View Profile</div>
         </div>
       </a>
     <% } %>
 
     <nav class="d-flex flex-column gap-1">
-      <a class="spatial-nav-link" href="/listings"><i class="fa-solid fa-earth-americas"></i> Explore Stays</a>
-      <a class="spatial-nav-link" href="/listings/new"><i class="fa-solid fa-plus"></i> Host a Stay</a>
+      <a class="ed-nav-link" href="/listings"><i class="fa-solid fa-earth-americas"></i> Explore Stays</a>
+      <a class="ed-nav-link" href="/listings/new"><i class="fa-solid fa-plus"></i> Host a Stay</a>
       <% if (currentUser) { %>
-        <a class="spatial-nav-link" href="/profile"><i class="fa-regular fa-user"></i> My Profile</a>
-        <a class="spatial-nav-link" href="/listings/my-bookings"><i class="fa-regular fa-calendar-check"></i> My Bookings</a>
-        <hr class="border-secondary border-opacity-25 my-2">
-        <a class="spatial-nav-link text-danger" href="/logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Log Out</a>
+        <a class="ed-nav-link" href="/profile"><i class="fa-regular fa-user"></i> My Profile</a>
+        <a class="ed-nav-link" href="/listings/my-bookings"><i class="fa-regular fa-calendar-check"></i> My Bookings</a>
+        <hr class="my-2">
+        <a class="ed-nav-link text-danger" href="/logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Log Out</a>
       <% } else { %>
-        <hr class="border-secondary border-opacity-25 my-2">
+        <hr class="my-2">
         <div class="d-grid gap-2 mt-1">
-          <a class="btn btn-glass" href="/login">Log in</a>
-          <a class="btn btn-spatial" href="/signup">Sign up</a>
+          <a class="btn btn-ed-outline" href="/login">Log in</a>
+          <a class="btn btn-ed-primary" href="/signup">Sign up</a>
         </div>
       <% } %>
     </nav>

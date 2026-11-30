@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StayNest — Spatial Stays &amp; Retreats</title>
+    <title>StayNest — Curated Architectural Stays</title>
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
       rel="stylesheet"
@@ -20,23 +20,16 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap"
       rel="stylesheet"
     >
     <link rel="stylesheet" href="/css/rating.css">
     <link rel="stylesheet" href="/css/style.css">
     <script src="https://unpkg.com/maplibre-gl/dist/maplibre-gl.js"></script>
     <link href="https://unpkg.com/maplibre-gl/dist/maplibre-gl.css" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
 </head>
 <body>
-    <div class="spatial-ambient" aria-hidden="true">
-      <canvas id="spatialShaderCanvas"></canvas>
-      <div class="spatial-grid-overlay"></div>
-      <div class="spatial-orb spatial-orb-1"></div>
-      <div class="spatial-orb spatial-orb-2"></div>
-      <div class="spatial-orb spatial-orb-3"></div>
-    </div>
-
     <%- include("../includes/navbar.ejs") %>
 
     <main class="main-shell">
@@ -53,7 +46,7 @@
       integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
       crossorigin="anonymous">
     </script>
-    <script src="/js/spatial-shader.js"></script>
+    <script src="/js/spatial-shader.js" defer></script>
     <script src="/js/script.js"></script>
 </body>
 </html>

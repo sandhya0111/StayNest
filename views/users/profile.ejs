@@ -15,38 +15,36 @@
   ];
 %>
 
-<!-- Spatial Profile Hero Card -->
-<section class="glass-panel-strong p-4 p-md-5 mb-4 reveal-up">
+<!-- Obsidian Membership Pass Hero -->
+<section class="ed-obsidian-panel p-4 p-md-5 mb-4 reveal-up">
   <div class="row align-items-center g-4">
     <div class="col-lg-8">
       <div class="d-flex flex-column flex-sm-row align-items-sm-center gap-4">
-        <div class="profile-ring-animated align-self-start align-self-sm-center">
-          <% if (avatarUrl) { %>
-            <img src="<%= avatarUrl %>" alt="<%= displayName %>" class="profile-avatar-xl" />
-          <% } else { %>
-            <div class="profile-avatar-xl">
-              <%= displayName.charAt(0).toUpperCase() %>
-            </div>
-          <% } %>
-        </div>
+        <% if (avatarUrl) { %>
+          <img src="<%= avatarUrl %>" alt="<%= displayName %>" class="profile-avatar-xl" />
+        <% } else { %>
+          <div class="profile-avatar-xl">
+            <%= displayName.charAt(0).toUpperCase() %>
+          </div>
+        <% } %>
 
         <div>
           <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
-            <span class="hero-eyebrow">
-              <i class="fa-solid fa-badge-check"></i> StayNest Member
+            <span class="badge rounded-pill font-mono-meta px-3 py-1" style="background: rgba(200,155,84,0.18); color: #e5be7d; border: 1px solid rgba(200,155,84,0.35);">
+              STAYNEST MEMBER PASS
             </span>
-            <span class="text-spatial-muted small">Joined <%= joinedStr %></span>
+            <span class="font-mono-meta small" style="color: var(--ink-on-dark-muted);">Joined <%= joinedStr %></span>
           </div>
-          <h1 class="h2 fw-bold mb-1"><%= displayName %></h1>
-          <div class="text-info small fw-semibold mb-2">
+          <h1 class="font-serif-display display-5 text-white mt-1 mb-1"><%= displayName %></h1>
+          <div class="small fw-semibold mb-2" style="color: #e5be7d;">
             @<%= profileUser.username %> &middot; <%= profileUser.email %>
           </div>
           <% if (profileUser.location) { %>
-            <div class="text-spatial-muted small mb-2">
+            <div class="small mb-2" style="color: var(--ink-on-dark-muted);">
               <i class="fa-solid fa-location-dot text-danger me-1"></i> <%= profileUser.location %>
             </div>
           <% } %>
-          <p class="text-spatial-secondary small mb-0" style="max-width: 560px;">
+          <p class="small mb-0" style="max-width: 560px; color: #d6d3d1;">
             <%= profileUser.bio || "Add a short bio in Edit Profile so hosts and guests can get to know you better." %>
           </p>
         </div>
@@ -54,53 +52,53 @@
     </div>
 
     <div class="col-lg-4 d-flex flex-wrap justify-content-lg-end gap-2">
-      <a href="/listings/new" class="btn btn-spatial">
-        <i class="fa-solid fa-plus me-1"></i> Host a Stay
+      <a href="/listings/new" class="btn btn-ed-accent">
+        <i class="fa-solid fa-plus"></i> Host a Stay
       </a>
       <button
-        class="btn btn-glass"
+        class="btn btn-ed-outline-light"
         type="button"
         onclick="document.getElementById('edit-profile-tab').click()"
       >
-        <i class="fa-regular fa-pen-to-square me-1"></i> Edit Profile
+        <i class="fa-regular fa-pen-to-square"></i> Edit Profile
       </button>
     </div>
   </div>
 </section>
 
-<!-- Spatial KPI Strip -->
+<!-- Editorial KPI Row -->
 <section class="row g-3 mb-4 reveal-up">
   <div class="col-md-4">
-    <div class="glass-panel p-4 d-flex align-items-center justify-content-between">
+    <div class="ed-panel p-4 d-flex align-items-center justify-content-between">
       <div>
-        <div class="text-spatial-muted small fw-semibold text-uppercase">Stays Hosted</div>
-        <div class="display-6 fw-bold text-white mt-1" data-count-to="<%= myListings.length %>"><%= myListings.length %></div>
+        <div class="font-mono-meta text-muted small">STAYS HOSTED</div>
+        <div class="display-6 fw-bold mt-1" data-count-to="<%= myListings.length %>"><%= myListings.length %></div>
       </div>
-      <div class="brand-orb" style="width:48px;height:48px;">
+      <div class="brand-mark" style="width:46px;height:46px;">
         <i class="fa-solid fa-house"></i>
       </div>
     </div>
   </div>
 
   <div class="col-md-4">
-    <div class="glass-panel p-4 d-flex align-items-center justify-content-between">
+    <div class="ed-panel p-4 d-flex align-items-center justify-content-between">
       <div>
-        <div class="text-spatial-muted small fw-semibold text-uppercase">Trips Booked</div>
-        <div class="display-6 fw-bold text-white mt-1" data-count-to="<%= myBookings.length %>"><%= myBookings.length %></div>
+        <div class="font-mono-meta text-muted small">TRIPS BOOKED</div>
+        <div class="display-6 fw-bold mt-1" data-count-to="<%= myBookings.length %>"><%= myBookings.length %></div>
       </div>
-      <div class="brand-orb" style="width:48px;height:48px;background:linear-gradient(135deg,#6366f1,#22d3ee);">
+      <div class="brand-mark" style="width:46px;height:46px;background:var(--accent);">
         <i class="fa-regular fa-calendar-check"></i>
       </div>
     </div>
   </div>
 
   <div class="col-md-4">
-    <div class="glass-panel p-4 d-flex align-items-center justify-content-between">
+    <div class="ed-panel p-4 d-flex align-items-center justify-content-between">
       <div>
-        <div class="text-spatial-muted small fw-semibold text-uppercase">Reviews Shared</div>
-        <div class="display-6 fw-bold text-white mt-1" data-count-to="<%= myReviews.length %>"><%= myReviews.length %></div>
+        <div class="font-mono-meta text-muted small">REVIEWS SHARED</div>
+        <div class="display-6 fw-bold mt-1" data-count-to="<%= myReviews.length %>"><%= myReviews.length %></div>
       </div>
-      <div class="brand-orb" style="width:48px;height:48px;background:linear-gradient(135deg,#f59e0b,#ef4444);">
+      <div class="brand-mark" style="width:46px;height:46px;background:var(--gold);">
         <i class="fa-solid fa-star"></i>
       </div>
     </div>
@@ -108,7 +106,7 @@
 </section>
 
 <!-- Tabbed Workspace -->
-<ul class="nav nav-pills spatial-tabs gap-2 mb-4" id="profileTabs" role="tablist">
+<ul class="nav nav-pills ed-tabs gap-2 mb-4" id="profileTabs" role="tablist">
   <li class="nav-item" role="presentation">
     <button class="nav-link active" id="stays-tab" data-bs-toggle="pill" data-bs-target="#tab-stays" type="button" role="tab">
       <i class="fa-solid fa-house me-1"></i> My Stays (<%= myListings.length %>)
@@ -135,28 +133,27 @@
   <!-- My Stays Tab -->
   <div class="tab-pane fade show active" id="tab-stays" role="tabpanel">
     <% if (myListings.length === 0) { %>
-      <div class="glass-panel p-5 text-center">
+      <div class="ed-panel p-5 text-center">
         <%- include("../includes/emptyIllo.ejs", { illoType: "search" }) %>
-        <h4 class="fw-bold mb-2">You haven't hosted any stays yet</h4>
-        <p class="text-spatial-muted mb-4">Publish your first property on StayNest and welcome travelers worldwide.</p>
-        <a href="/listings/new" class="btn btn-spatial">Host Your First Stay</a>
+        <h4 class="font-serif-display h3 mb-2">You haven't hosted any stays yet</h4>
+        <p class="text-muted mb-4">Publish your first property on StayNest and welcome travelers worldwide.</p>
+        <a href="/listings/new" class="btn btn-ed-primary">Host Your First Stay</a>
       </div>
     <% } else { %>
       <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
         <% for (const stay of myListings) { %>
           <div class="col">
-            <div class="spatial-card h-100 d-flex flex-column">
+            <div class="ed-card h-100 d-flex flex-column">
               <div class="listing-media-wrap" style="height: 195px;">
                 <img src="<%= stay.image && stay.image.url ? stay.image.url : '' %>" alt="<%= stay.title %>" />
-                <div class="listing-media-overlay"></div>
-                <span class="listing-price-float">&#8377;<%= stay.price ? stay.price.toLocaleString("en-IN") : "N/A" %>/night</span>
+                <span class="listing-price-float">&#8377;<%= stay.price ? stay.price.toLocaleString("en-IN") : "N/A" %>/nt</span>
               </div>
               <div class="p-3 d-flex flex-column flex-grow-1">
                 <h5 class="fw-bold mb-1"><%= stay.title %></h5>
-                <p class="text-spatial-muted small mb-3"><%= stay.location %>, <%= stay.country %></p>
+                <p class="text-muted small mb-3"><%= stay.location %>, <%= stay.country %></p>
                 <div class="mt-auto d-flex gap-2">
-                  <a href="/listings/<%= stay._id %>" class="btn btn-glass btn-sm flex-grow-1">View</a>
-                  <a href="/listings/<%= stay._id %>/edit" class="btn btn-spatial btn-sm flex-grow-1">Edit</a>
+                  <a href="/listings/<%= stay._id %>" class="btn btn-ed-outline btn-sm flex-grow-1">View</a>
+                  <a href="/listings/<%= stay._id %>/edit" class="btn btn-ed-primary btn-sm flex-grow-1">Edit</a>
                 </div>
               </div>
             </div>
@@ -169,30 +166,30 @@
   <!-- My Bookings Tab -->
   <div class="tab-pane fade" id="tab-bookings" role="tabpanel">
     <% if (myBookings.length === 0) { %>
-      <div class="glass-panel p-5 text-center">
+      <div class="ed-panel p-5 text-center">
         <%- include("../includes/emptyIllo.ejs", { illoType: "trips" }) %>
-        <h4 class="fw-bold mb-2">No bookings yet</h4>
-        <p class="text-spatial-muted mb-4">Explore curated stays and reserve your next getaway.</p>
-        <a href="/listings" class="btn btn-spatial">Explore Stays</a>
+        <h4 class="font-serif-display h3 mb-2">No bookings yet</h4>
+        <p class="text-muted mb-4">Explore curated stays and reserve your next getaway.</p>
+        <a href="/listings" class="btn btn-ed-primary">Explore Stays</a>
       </div>
     <% } else { %>
       <div class="row row-cols-1 row-cols-md-2 g-4">
         <% for (const b of myBookings) { %>
           <div class="col">
-            <div class="glass-panel p-4 h-100 d-flex flex-column justify-content-between">
+            <div class="ed-panel p-4 h-100 d-flex flex-column justify-content-between">
               <div>
                 <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
                   <h5 class="fw-bold mb-0"><%= b.listing ? b.listing.title : "Property unavailable" %></h5>
-                  <span class="badge rounded-pill spatial-badge-info px-3 py-1"><%= b.nights %> nights</span>
+                  <span class="badge rounded-pill font-mono-meta px-3 py-1" style="background: var(--bg-stone); color: var(--ink-primary);"><%= b.nights %> nights</span>
                 </div>
-                <p class="text-spatial-muted small mb-3">
+                <p class="text-muted small font-mono-meta mb-3">
                   <%= b.startDate.toLocaleDateString("en-IN") %> &rarr; <%= b.endDate.toLocaleDateString("en-IN") %>
                 </p>
               </div>
-              <div class="d-flex justify-content-between align-items-center pt-2 border-top border-white border-opacity-10">
-                <span class="fw-bold text-white">&#8377;<%= b.totalPrice.toLocaleString("en-IN") %></span>
+              <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                <span class="fw-bold font-mono-meta">&#8377;<%= b.totalPrice.toLocaleString("en-IN") %></span>
                 <% if (b.listing) { %>
-                  <a href="/listings/<%= b.listing._id %>" class="btn btn-glass btn-sm">View Stay</a>
+                  <a href="/listings/<%= b.listing._id %>" class="btn btn-ed-outline btn-sm">View Stay</a>
                 <% } %>
               </div>
             </div>
@@ -205,22 +202,22 @@
   <!-- My Reviews Tab -->
   <div class="tab-pane fade" id="tab-reviews" role="tabpanel">
     <% if (myReviews.length === 0) { %>
-      <div class="glass-panel p-5 text-center">
-        <h4 class="fw-bold mb-2">No reviews written yet</h4>
-        <p class="text-spatial-muted mb-0">After checking out a stay, share a star rating and review on its page.</p>
+      <div class="ed-panel p-5 text-center">
+        <h4 class="font-serif-display h3 mb-2">No reviews written yet</h4>
+        <p class="text-muted mb-0">After checking out a stay, share a star rating and review on its page.</p>
       </div>
     <% } else { %>
       <div class="row g-3">
         <% for (const r of myReviews) { %>
           <div class="col-md-6">
-            <div class="glass-panel p-4 h-100">
+            <div class="ed-panel p-4 h-100">
               <div class="d-flex justify-content-between align-items-center mb-2">
                 <p class="starability-result mb-0" data-rating="<%= r.rating %>"></p>
-                <span class="text-spatial-muted small">
+                <span class="text-muted small font-mono-meta">
                   <%= r.createdAt ? new Date(r.createdAt).toLocaleDateString("en-IN") : "" %>
                 </span>
               </div>
-              <p class="text-spatial-secondary mb-0"><%= r.comment %></p>
+              <p class="text-secondary mb-0"><%= r.comment %></p>
             </div>
           </div>
         <% } %>
@@ -230,9 +227,9 @@
 
   <!-- Edit Profile Tab -->
   <div class="tab-pane fade" id="tab-edit" role="tabpanel">
-    <div class="glass-panel-strong p-4 p-md-5">
-      <h4 class="fw-bold mb-1">Customize Your Profile</h4>
-      <p class="text-spatial-muted small mb-4">Update your display name, bio, location, and spatial avatar.</p>
+    <div class="ed-panel p-4 p-md-5">
+      <h4 class="font-serif-display h3 mb-1">Customize Your Profile</h4>
+      <p class="text-muted small mb-4">Update your display name, bio, location, and profile avatar.</p>
 
       <form action="/profile?_method=PUT" method="POST" enctype="multipart/form-data" class="needs-validation" novalidate>
         <div class="row g-3 mb-3">
@@ -320,8 +317,8 @@
           </div>
         </div>
 
-        <button type="submit" class="btn btn-spatial px-4">
-          <i class="fa-solid fa-check me-1"></i> Save Profile Changes
+        <button type="submit" class="btn btn-ed-primary px-4">
+          <i class="fa-solid fa-check"></i> Save Profile Changes
         </button>
       </form>
     </div>

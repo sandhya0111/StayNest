@@ -11,31 +11,31 @@
 %>
 
 <div class="mb-3">
-  <a href="/listings" class="btn btn-glass btn-sm">
-    <i class="fa-solid fa-arrow-left me-1"></i> Back to Stays
+  <a href="/listings" class="btn btn-ed-outline btn-sm">
+    <i class="fa-solid fa-arrow-left"></i> Back to Collection
   </a>
 </div>
 
 <div class="row g-4">
-  <!-- Left Main Showcase -->
+  <!-- Left Editorial Showcase -->
   <div class="col-lg-8">
-    <div class="glass-panel p-3 p-md-4 mb-4">
+    <div class="ed-panel p-3 p-md-4 mb-4">
       <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-3">
         <div>
           <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
             <% if (hotel.category) { %>
-              <span class="badge rounded-pill spatial-badge-info px-3 py-1">
+              <span class="badge rounded-pill font-mono-meta px-3 py-1" style="background: var(--bg-stone); color: var(--ink-primary);">
                 <%= hotel.category %>
               </span>
             <% } %>
             <% if (avgRating) { %>
-              <span class="badge rounded-pill spatial-badge-warning px-3 py-1">
+              <span class="badge rounded-pill font-mono-meta px-3 py-1" style="background: #fef3c7; color: #92400e;">
                 <i class="fa-solid fa-star me-1"></i><%= avgRating %> (<%= reviewCount %>)
               </span>
             <% } %>
           </div>
-          <h1 class="h2 fw-bold mb-1"><%= hotel.title %></h1>
-          <p class="text-spatial-muted mb-0">
+          <h1 class="font-serif-display display-5 mb-1"><%= hotel.title %></h1>
+          <p class="text-muted mb-0">
             <i class="fa-solid fa-location-dot text-danger me-1"></i>
             <%= hotel.location %>, <%= hotel.country %>
           </p>
@@ -43,12 +43,12 @@
 
         <% if (isListingOwner) { %>
           <div class="d-flex gap-2">
-            <a href="/listings/<%= hotel._id %>/edit" class="btn btn-glass btn-sm px-3">
-              <i class="fa-regular fa-pen-to-square me-1"></i> Edit
+            <a href="/listings/<%= hotel._id %>/edit" class="btn btn-ed-outline btn-sm px-3">
+              <i class="fa-regular fa-pen-to-square"></i> Edit
             </a>
             <form method="POST" action="/listings/<%= hotel._id %>?_method=DELETE" class="m-0">
-              <button class="btn btn-danger-glass btn-sm px-3" type="submit">
-                <i class="fa-regular fa-trash-can me-1"></i> Delete
+              <button class="btn btn-ed-danger btn-sm px-3" type="submit">
+                <i class="fa-regular fa-trash-can"></i> Delete
               </button>
             </form>
           </div>
@@ -61,8 +61,8 @@
         alt="<%= hotel.title %>"
       />
 
-      <!-- Host Row -->
-      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 p-3 rounded-4 spatial-inset mb-4">
+      <!-- Host Strip -->
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 p-3 ed-inset mb-4">
         <div class="d-flex align-items-center gap-3">
           <% if (hotel.owner && hotel.owner.avatar && hotel.owner.avatar.url) { %>
             <img src="<%= hotel.owner.avatar.url %>" alt="Host" class="avatar-chip" style="width:46px;height:46px;">
@@ -72,77 +72,73 @@
             </span>
           <% } %>
           <div>
-            <div class="text-spatial-muted small">Hosted by</div>
-            <div class="fw-bold text-white"><%= hostName %></div>
+            <div class="text-muted small">Hosted by</div>
+            <div class="fw-bold"><%= hostName %></div>
           </div>
         </div>
         <% if (hostUsername) { %>
-          <a href="/users/<%= hostUsername %>" class="btn btn-glass btn-sm">
+          <a href="/users/<%= hostUsername %>" class="btn btn-ed-outline btn-sm">
             View Host Profile
           </a>
         <% } %>
       </div>
 
-      <h5 class="fw-bold mb-2">About this space</h5>
-      <p class="text-spatial-secondary mb-4" style="line-height: 1.75;">
+      <h5 class="fw-bold mb-2">About this sanctuary</h5>
+      <p class="text-secondary mb-4" style="line-height: 1.75;">
         <%= hotel.description %>
       </p>
 
-      <!-- Spatial Highlights -->
       <div class="row g-2">
-        <div class="col-sm-6 col-md-3">
-          <div class="p-3 rounded-4 spatial-inset text-center h-100">
-            <i class="fa-solid fa-bolt text-warning mb-1"></i>
-            <div class="small fw-semibold text-white">Instant Reserve</div>
+        <div class="col-6 col-md-3">
+          <div class="p-3 ed-inset text-center h-100">
+            <i class="fa-solid fa-bolt text-danger mb-1"></i>
+            <div class="small fw-semibold">Instant Reserve</div>
           </div>
         </div>
-        <div class="col-sm-6 col-md-3">
-          <div class="p-3 rounded-4 spatial-inset text-center h-100">
-            <i class="fa-solid fa-shield-halved text-info mb-1"></i>
-            <div class="small fw-semibold text-white">Verified Host</div>
+        <div class="col-6 col-md-3">
+          <div class="p-3 ed-inset text-center h-100">
+            <i class="fa-solid fa-shield-halved text-dark mb-1"></i>
+            <div class="small fw-semibold">Verified Host</div>
           </div>
         </div>
-        <div class="col-sm-6 col-md-3">
-          <div class="p-3 rounded-4 spatial-inset text-center h-100">
+        <div class="col-6 col-md-3">
+          <div class="p-3 ed-inset text-center h-100">
             <i class="fa-solid fa-map-pin text-danger mb-1"></i>
-            <div class="small fw-semibold text-white">Spatial Location</div>
+            <div class="small fw-semibold">Geocoded Map</div>
           </div>
         </div>
-        <div class="col-sm-6 col-md-3">
-          <div class="p-3 rounded-4 spatial-inset text-center h-100">
-            <i class="fa-solid fa-wifi text-success mb-1"></i>
-            <div class="small fw-semibold text-white">Guest Comfort</div>
+        <div class="col-6 col-md-3">
+          <div class="p-3 ed-inset text-center h-100">
+            <i class="fa-solid fa-star text-warning mb-1"></i>
+            <div class="small fw-semibold">Guest Rated</div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Interactive Map Card -->
-    <div class="glass-panel p-3 p-md-4 mb-4">
+    <!-- Map Panel -->
+    <div class="ed-panel p-3 p-md-4 mb-4">
       <div class="d-flex justify-content-between align-items-center mb-3">
         <div>
-          <h4 class="fw-bold mb-0">Where you will be</h4>
-          <p class="text-spatial-muted small mb-0"><%= hotel.location %>, <%= hotel.country %></p>
+          <h4 class="font-serif-display h3 mb-0">Where you will be</h4>
+          <p class="text-muted small mb-0"><%= hotel.location %>, <%= hotel.country %></p>
         </div>
-        <span class="badge rounded-pill spatial-badge px-3 py-2">
-          <i class="fa-solid fa-compass text-danger me-1"></i> Spatial Map
+        <span class="badge rounded-pill font-mono-meta px-3 py-2" style="background: var(--bg-stone); color: var(--ink-primary);">
+          MAP VIEW
         </span>
       </div>
-      <div id="map" class="spatial-map-frame"></div>
+      <div id="map" class="ed-map-frame"></div>
     </div>
 
     <!-- Reviews Section -->
-    <div class="glass-panel p-3 p-md-4">
-      <div class="d-flex justify-content-between align-items-center mb-4">
-        <h4 class="fw-bold mb-0">
-          Ratings &amp; Reviews
-          <span class="text-spatial-muted fs-6 fw-normal ms-1">(<%= reviewCount %>)</span>
-        </h4>
-      </div>
+    <div class="ed-panel p-3 p-md-4">
+      <h4 class="font-serif-display h3 mb-4">
+        Guest Reviews <span class="text-muted fs-6 font-mono-meta">(<%= reviewCount %>)</span>
+      </h4>
 
       <% if (currentUser) { %>
         <form
-          class="mb-4 p-3 p-md-4 rounded-4 spatial-inset needs-validation"
+          class="mb-4 p-3 p-md-4 ed-inset needs-validation"
           method="POST"
           action="/listings/<%= hotel._id %>/reviews"
           novalidate
@@ -178,38 +174,36 @@
             <div class="invalid-feedback">Please write a short comment for your review.</div>
           </div>
 
-          <button class="btn btn-spatial btn-sm px-4" type="submit">Submit Review</button>
+          <button class="btn btn-ed-primary btn-sm px-4" type="submit">Submit Review</button>
         </form>
       <% } else { %>
-        <div class="p-3 rounded-4 spatial-inset mb-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
-          <span class="text-spatial-secondary small">Want to leave a review for this stay?</span>
-          <a href="/login" class="btn btn-glass btn-sm">Log in to Review</a>
+        <div class="p-3 ed-inset mb-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <span class="text-secondary small">Want to leave a review for this stay?</span>
+          <a href="/login" class="btn btn-ed-outline btn-sm">Log in to Review</a>
         </div>
       <% } %>
 
       <% if (reviewCount === 0) { %>
-        <p class="text-spatial-muted mb-0">No reviews yet. Be the first guest to share feedback!</p>
+        <p class="text-muted mb-0">No reviews yet. Be the first guest to share feedback!</p>
       <% } else { %>
         <div class="row g-3">
           <% for (let review of hotel.reviews) { %>
             <% const isReviewAuthor = currentUser && review.author && currentUser._id.equals(review.author._id); %>
             <div class="col-md-6">
-              <div class="p-3 rounded-4 spatial-inset h-100 d-flex flex-column justify-content-between">
+              <div class="p-3 ed-inset h-100 d-flex flex-column justify-content-between">
                 <div>
                   <div class="d-flex justify-content-between align-items-center mb-2">
-                    <span class="fw-bold text-white">
-                      @<%= review.author ? review.author.username : "guest" %>
-                    </span>
+                    <span class="fw-bold">@<%= review.author ? review.author.username : "guest" %></span>
                     <% if (isReviewAuthor) { %>
                       <form method="POST" action="/listings/<%= hotel._id %>/reviews/<%= review._id %>?_method=DELETE" class="m-0">
-                        <button class="btn btn-danger-glass btn-sm py-1 px-2" type="submit" aria-label="Delete review">
+                        <button class="btn btn-ed-danger btn-sm py-1 px-2" type="submit" aria-label="Delete review">
                           <i class="fa-regular fa-trash-can small"></i>
                         </button>
                       </form>
                     <% } %>
                   </div>
                   <p class="starability-result mb-2" data-rating="<%= review.rating %>"></p>
-                  <p class="text-spatial-secondary small mb-0"><%= review.comment %></p>
+                  <p class="text-secondary small mb-0"><%= review.comment %></p>
                 </div>
               </div>
             </div>
@@ -219,16 +213,16 @@
     </div>
   </div>
 
-  <!-- Right Floating Spatial Booking Panel -->
+  <!-- Right Contrasting Obsidian Booking Dock -->
   <div class="col-lg-4">
-    <div class="glass-panel-strong p-4 booking-dock">
+    <div class="ed-obsidian-panel p-4 booking-dock">
       <div class="d-flex justify-content-between align-items-baseline mb-3">
         <div>
-          <span class="h3 fw-bold text-white">&#8377; <%= hotel.price ? hotel.price.toLocaleString("en-IN") : "N/A" %></span>
-          <span class="text-spatial-muted">/ night</span>
+          <span class="h3 fw-bold font-mono-meta text-white">&#8377;<%= hotel.price ? hotel.price.toLocaleString("en-IN") : "N/A" %></span>
+          <span class="small" style="color: var(--ink-on-dark-muted);">/ night</span>
         </div>
         <% if (avgRating) { %>
-          <span class="small text-warning fw-semibold">
+          <span class="small fw-semibold" style="color: #fbbf24;">
             <i class="fa-solid fa-star me-1"></i><%= avgRating %>
           </span>
         <% } %>
@@ -247,23 +241,23 @@
           <div class="invalid-feedback">Select a valid check-out date.</div>
         </div>
 
-        <div id="bookingEstimateBox" class="p-3 rounded-4 spatial-inset mb-3 d-none">
-          <div class="d-flex justify-content-between small text-spatial-secondary mb-1">
+        <div id="bookingEstimateBox" class="p-3 ed-inset-dark mb-3 d-none">
+          <div class="d-flex justify-content-between small mb-1" style="color: var(--ink-on-dark-muted);">
             <span><span id="estNights">0</span> nights</span>
-            <span>&#8377;<span id="estSubtotal">0</span></span>
+            <span class="font-mono-meta">&#8377;<span id="estSubtotal">0</span></span>
           </div>
-          <div class="d-flex justify-content-between fw-bold text-white pt-2 border-top border-white border-opacity-10">
+          <div class="d-flex justify-content-between fw-bold text-white pt-2 border-top border-secondary border-opacity-25">
             <span>Estimated Total</span>
-            <span>&#8377;<span id="estTotal">0</span></span>
+            <span class="font-mono-meta">&#8377;<span id="estTotal">0</span></span>
           </div>
         </div>
 
         <div class="d-grid gap-2">
-          <button type="submit" class="btn btn-spatial py-2">
-            Reserve Stay
+          <button type="submit" class="btn btn-ed-accent py-2">
+            Reserve Stay <i class="fa-solid fa-arrow-right ms-1"></i>
           </button>
-          <a href="/listings/<%= hotel._id %>/book" class="btn btn-glass py-2 text-center">
-            Open Full Booking View
+          <a href="/listings/<%= hotel._id %>/book" class="btn btn-ed-outline-light py-2 text-center">
+            Full Booking Page
           </a>
         </div>
       </form>
@@ -272,7 +266,6 @@
 </div>
 
 <script>
-  // Dynamic booking price estimator
   (() => {
     const pricePerNight = Number("<%= hotel.price || 0 %>");
     const startInput = document.getElementById("quickStartDate");
@@ -312,7 +305,6 @@
     endInput?.addEventListener("change", updateEstimate);
   })();
 
-  // MapLibre with Nominatim geocoding + marker
   (async () => {
     const defaultCoords = [77.1025, 28.7041];
     let coords = defaultCoords;
@@ -337,11 +329,11 @@
       container: "map",
     });
 
-    new maplibregl.Marker({ color: "#ff385c" })
+    new maplibregl.Marker({ color: "#e84838" })
       .setLngLat(coords)
       .setPopup(
         new maplibregl.Popup({ offset: 25 }).setHTML(
-          `<div style="color:#0f172a;font-family:inherit;"><strong><%= hotel.title.replace(/"/g, '&quot;') %></strong><br><small><%= (hotel.location || '') %></small></div>`
+          `<div style="color:#141414;font-family:inherit;"><strong><%= hotel.title.replace(/"/g, '&quot;') %></strong><br><small><%= (hotel.location || '') %></small></div>`
         )
       )
       .addTo(map);

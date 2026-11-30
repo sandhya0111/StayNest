@@ -2,34 +2,34 @@
 
 <div class="row justify-content-center my-3 g-4">
   <div class="col-lg-5">
-    <div class="glass-panel p-3 p-md-4 h-100">
+    <div class="ed-panel p-3 p-md-4 h-100">
       <img
         src="<%= listing.image && listing.image.url ? listing.image.url : '' %>"
         alt="<%= listing.title %>"
         class="rounded-4 mb-3"
-        style="width: 100%; height: 220px; object-fit: cover;"
+        style="width: 100%; height: 230px; object-fit: cover;"
       />
-      <h4 class="fw-bold mb-1"><%= listing.title %></h4>
-      <p class="text-spatial-muted small mb-3">
+      <h4 class="font-serif-display h3 mb-1"><%= listing.title %></h4>
+      <p class="text-muted small mb-3">
         <i class="fa-solid fa-location-dot text-danger me-1"></i>
         <%= listing.location %>, <%= listing.country %>
       </p>
-      <div class="p-3 rounded-4 spatial-inset">
-        <div class="text-spatial-muted small">Nightly Rate</div>
-        <div class="h4 fw-bold text-white mb-0">
+      <div class="p-3 ed-inset">
+        <div class="text-muted small">Nightly Rate</div>
+        <div class="h4 fw-bold font-mono-meta mb-0">
           &#8377;<%= listing.price ? listing.price.toLocaleString("en-IN") : "N/A" %>
-          <span class="fs-6 fw-normal text-spatial-muted">/ night</span>
+          <span class="fs-6 fw-normal text-muted font-sans">/ night</span>
         </div>
       </div>
     </div>
   </div>
 
   <div class="col-lg-6">
-    <div class="glass-panel-strong p-4 p-md-5">
-      <span class="hero-eyebrow mb-2">
-        <i class="fa-regular fa-calendar-check"></i> Instant Reservation
+    <div class="ed-obsidian-panel p-4 p-md-5">
+      <span class="badge rounded-pill font-mono-meta mb-2 px-3 py-2" style="background: rgba(255,255,255,0.1); color: #c89b54;">
+        INSTANT RESERVATION
       </span>
-      <h2 class="fw-bold mt-2 mb-4">Book Your Stay</h2>
+      <h2 class="font-serif-display display-6 text-white mt-1 mb-4">Book Your Stay</h2>
 
       <form action="/listings/<%= listing.id %>/book" method="POST" class="needs-validation" novalidate>
         <div class="mb-3">
@@ -44,21 +44,21 @@
           <div class="invalid-feedback">Please select a check-out date.</div>
         </div>
 
-        <div id="fullBookSummary" class="p-3 rounded-4 spatial-inset mb-4 d-none">
-          <div class="d-flex justify-content-between text-spatial-secondary small mb-1">
+        <div id="fullBookSummary" class="p-3 ed-inset-dark mb-4 d-none">
+          <div class="d-flex justify-content-between small mb-1" style="color: var(--ink-on-dark-muted);">
             <span>Stay duration</span>
-            <span><strong id="fullNights" class="text-white">0</strong> nights</span>
+            <span class="font-mono-meta text-white"><strong id="fullNights">0</strong> nights</span>
           </div>
-          <div class="d-flex justify-content-between fw-bold text-white fs-5 pt-2 border-top border-white border-opacity-10">
+          <div class="d-flex justify-content-between fw-bold text-white fs-5 pt-2 border-top border-secondary border-opacity-25">
             <span>Estimated Total</span>
-            <span>&#8377;<span id="fullTotal">0</span></span>
+            <span class="font-mono-meta">&#8377;<span id="fullTotal">0</span></span>
           </div>
         </div>
 
         <div class="d-flex justify-content-between gap-2">
-          <a href="/listings/<%= listing.id %>" class="btn btn-glass">Back</a>
-          <button type="submit" class="btn btn-spatial px-4">
-            Confirm Booking
+          <a href="/listings/<%= listing.id %>" class="btn btn-ed-outline-light">Back</a>
+          <button type="submit" class="btn btn-ed-accent px-4">
+            Confirm Booking <i class="fa-solid fa-arrow-right ms-1"></i>
           </button>
         </div>
       </form>

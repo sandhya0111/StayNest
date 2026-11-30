@@ -2,11 +2,11 @@
 
 <div class="row justify-content-center my-5">
   <div class="col-md-7 col-lg-6">
-    <div class="glass-panel-strong p-5 text-center reveal-up">
+    <div class="ed-panel p-5 text-center reveal-up">
       <%- include("includes/emptyIllo.ejs", { illoType: "error" }) %>
-      <h3 class="fw-bold mb-2">Something went off course</h3>
-      <p class="text-spatial-secondary mb-4"><%= err.message %></p>
-      <a href="/listings" class="btn btn-spatial px-4">Return to Explore</a>
+      <h3 class="font-serif-display display-6 mb-2">Something went off course</h3>
+      <p class="text-muted mb-4"><%= err.message %></p>
+      <a href="/listings" class="btn btn-ed-primary px-4">Return to Collection</a>
     </div>
   </div>
 </div>

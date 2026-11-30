@@ -6,12 +6,12 @@
 %>
 
 <div class="mb-3">
-  <a href="/listings" class="btn btn-glass btn-sm">
-    <i class="fa-solid fa-arrow-left me-1"></i> Back to Explore
+  <a href="/listings" class="btn btn-ed-outline btn-sm">
+    <i class="fa-solid fa-arrow-left"></i> Back to Explore
   </a>
 </div>
 
-<section class="glass-panel-strong p-4 p-md-5 mb-4">
+<section class="ed-obsidian-panel p-4 p-md-5 mb-4">
   <div class="d-flex flex-column flex-sm-row align-items-sm-center gap-4">
     <% if (avatarUrl) { %>
       <img src="<%= avatarUrl %>" alt="<%= displayName %>" class="profile-avatar-xl" />
@@ -19,45 +19,46 @@
       <div class="profile-avatar-xl"><%= displayName.charAt(0).toUpperCase() %></div>
     <% } %>
     <div>
-      <span class="hero-eyebrow mb-2"><i class="fa-solid fa-house-user"></i> StayNest Host</span>
-      <h1 class="h2 fw-bold mt-1 mb-1"><%= displayName %></h1>
-      <div class="text-info small fw-semibold mb-2">@<%= hostUser.username %></div>
+      <span class="badge rounded-pill font-mono-meta mb-2 px-3 py-1" style="background: rgba(200,155,84,0.18); color: #e5be7d;">
+        VERIFIED HOST
+      </span>
+      <h1 class="font-serif-display display-5 text-white mt-1 mb-1"><%= displayName %></h1>
+      <div class="small fw-semibold mb-2" style="color: #e5be7d;">@<%= hostUser.username %></div>
       <% if (hostUser.location) { %>
-        <div class="text-spatial-muted small mb-2">
+        <div class="small mb-2" style="color: var(--ink-on-dark-muted);">
           <i class="fa-solid fa-location-dot text-danger me-1"></i> <%= hostUser.location %>
         </div>
       <% } %>
-      <p class="text-spatial-secondary small mb-0" style="max-width: 580px;">
+      <p class="small mb-0" style="max-width: 580px; color: #d6d3d1;">
         <%= hostUser.bio || "Verified StayNest host welcoming guests to curated stays." %>
       </p>
     </div>
   </div>
 </section>
 
-<h3 class="fw-bold mb-3">Hosted by <%= displayName %> (<%= hostListings.length %>)</h3>
+<h3 class="font-serif-display h2 mb-3">Hosted by <%= displayName %> <span class="font-mono-meta fs-5 text-muted">(<%= hostListings.length %>)</span></h3>
 
 <% if (hostListings.length === 0) { %>
-  <div class="glass-panel p-4 text-center text-spatial-muted">
+  <div class="ed-panel p-4 text-center text-muted">
     No active listings from this host right now.
   </div>
 <% } else { %>
   <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
     <% for (const stay of hostListings) { %>
       <div class="col">
-        <article class="spatial-card h-100 d-flex flex-column">
+        <article class="ed-card h-100 d-flex flex-column">
           <a href="/listings/<%= stay._id %>" class="text-decoration-none">
             <div class="listing-media-wrap">
               <img src="<%= stay.image && stay.image.url ? stay.image.url : '' %>" alt="<%= stay.title %>" />
-              <div class="listing-media-overlay"></div>
-              <span class="listing-price-float">&#8377;<%= stay.price ? stay.price.toLocaleString("en-IN") : "N/A" %>/night</span>
+              <span class="listing-price-float">&#8377;<%= stay.price ? stay.price.toLocaleString("en-IN") : "N/A" %>/nt</span>
             </div>
           </a>
           <div class="p-3 d-flex flex-column flex-grow-1">
             <h5 class="fw-bold mb-1"><%= stay.title %></h5>
-            <p class="text-spatial-muted small mb-3"><%= stay.location %>, <%= stay.country %></p>
+            <p class="text-muted small mb-3"><%= stay.location %>, <%= stay.country %></p>
             <div class="mt-auto d-flex justify-content-between gap-2">
-              <a href="/listings/<%= stay._id %>" class="btn btn-glass btn-sm">Details</a>
-              <a href="/listings/<%= stay._id %>/book" class="btn btn-spatial btn-sm">Book Now</a>
+              <a href="/listings/<%= stay._id %>" class="btn btn-ed-outline btn-sm">Details</a>
+              <a href="/listings/<%= stay._id %>/book" class="btn btn-ed-primary btn-sm">Book Now</a>
             </div>
           </div>
         </article>
