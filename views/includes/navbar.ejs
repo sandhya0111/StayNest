@@ -1,125 +1,172 @@
-<!-- <style>
-.search{
-  margin-left:25rem !important;
-}
-</style> -->
+<header class="spatial-nav-wrap">
+  <nav class="spatial-navbar navbar navbar-expand-lg navbar-dark">
+    <div class="container-fluid px-1 gap-2">
 
+      <!-- Brand Logo + Name -->
+      <a class="brand-lockup" href="/listings">
+        <span class="brand-orb">
+          <i class="fa-regular fa-compass"></i>
+        </span>
+        <span class="brand-wordmark">Stay<span>Nest</span></span>
+      </a>
 
+      <!-- Desktop Center Search -->
+      <form class="spatial-search-bar d-none d-lg-flex mx-auto" role="search" action="/listings" method="GET">
+        <input
+          class="spatial-search-input"
+          type="search"
+          name="q"
+          value="<%= typeof searchQuery !== 'undefined' ? searchQuery : '' %>"
+          placeholder="Search destinations, villas, cities..."
+          aria-label="Search destinations"
+        >
+        <button class="spatial-search-btn" type="submit" aria-label="Search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+      </form>
 
-<!-- <nav class="navbar navbar-expand-md bg-body-light border bottom sticky-top">
-  <div class="container-fluid">
-    <a class="navbar-brand" href="/listings"><i class="fa-regular fa-compass"></i></a>
-    <button
-     class="navbar-toggler" 
-     type="button"
-      data-bs-toggle="collapse" 
-      data-bs-target="#navbarNavAltMarkup">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-      <div class="navbar-nav">
-        <a class="nav-link" href="/listings">Explore</a>
-        
-      </div>
+      <!-- Mobile Drawer Trigger -->
+      <button
+        class="btn btn-glass d-lg-none px-3 py-2"
+        type="button"
+        data-bs-toggle="offcanvas"
+        data-bs-target="#spatialOffcanvas"
+        aria-controls="spatialOffcanvas"
+        aria-label="Toggle navigation"
+      >
+        <i class="fa-solid fa-bars"></i>
+      </button>
 
-        <div class="navbar-nav ms-auto">
-          <form class="d-flex" role="search">
-              <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
-              <button class="btn btn-outline-success" type="submit">Search</button>
-          </form>
-        </div>
+      <!-- Desktop Navigation & Profile -->
+      <div class="d-none d-lg-flex align-items-center gap-2">
+        <a class="spatial-nav-link" href="/listings">
+          <i class="fa-solid fa-earth-americas"></i> Explore
+        </a>
+        <a class="spatial-nav-link" href="/listings/new">
+          <i class="fa-solid fa-plus"></i> Host a Stay
+        </a>
 
+        <% if (currentUser) { %>
+          <a class="spatial-nav-link" href="/listings/my-bookings">
+            <i class="fa-regular fa-calendar-check"></i> My Bookings
+          </a>
 
-      <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-      <div class="navbar-nav ms-auto">
-        <a class="nav-link" href="/listings/new">Add new</a>
-        <%if(!currentUser){%>
-        <a class="nav-link "  href="/signup"><b>Signup</b></a>
-        <a class="nav-link" href="/login"><b>Login</b></a>
-        <%} %>
-         <% if(currentUser){ %>
-        <a class="nav-link" href="/logout"><b>Log Out</b></a>
-      <%} %>
-      </div>
-    </div>
-  </div>
-</nav> -->
+          <div class="dropdown">
+            <button
+              class="nav-profile-pill dropdown-toggle"
+              type="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              <% if (currentUser.avatar && currentUser.avatar.url) { %>
+                <img src="<%= currentUser.avatar.url %>" alt="Avatar" class="avatar-chip">
+              <% } else { %>
+                <span class="avatar-chip">
+                  <%= (currentUser.fullName || currentUser.username || 'U').charAt(0).toUpperCase() %>
+                </span>
+              <% } %>
+              <span><%= currentUser.fullName || currentUser.username %></span>
+            </button>
 
-
-<!-- <nav class="navbar navbar-expand-md bg-white border-bottom sticky-top">
-  <div class="container-fluid">
-    <a class="navbar-brand" href="/listings"><i class="fa-regular fa-compass"></i></a>
-
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-
-    <div class="collapse navbar-collapse" id="navContent">
-      
-      <ul class="navbar-nav me-auto">
-        <li class="nav-item">
-          <a class="nav-link" href="/listings">Explore</a>
-        </li>
-      </ul>
-
-      <div class="navbar-nav mx-auto">
-        <form class="d-flex" role="search">
-          <input class="form-control rounded-pill me-2" type="search" placeholder="Search..." aria-label="Search" style="width: 250px;">
-          <button class="btn btn-outline-success rounded-circle" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
-        </form>
-      </div>
-
-      <ul class="navbar-nav ms-auto">
-        <li class="nav-item"><a class="nav-link" href="/listings/new">Add new</a></li>
-        <% if(!currentUser) { %>
-          <li class="nav-item"><a class="nav-link" href="/signup"><b>Signup</b></a></li>
-          <li class="nav-item"><a class="nav-link" href="/login"><b>Login</b></a></li>
+            <ul class="dropdown-menu dropdown-menu-end spatial-dropdown-menu">
+              <li class="px-3 py-2">
+                <div class="fw-bold text-white small"><%= currentUser.fullName || currentUser.username %></div>
+                <div class="text-spatial-muted" style="font-size: 0.76rem;">@<%= currentUser.username %></div>
+              </li>
+              <li><hr class="dropdown-divider"></li>
+              <li>
+                <a class="dropdown-item" href="/profile">
+                  <i class="fa-regular fa-user text-info"></i> My Profile
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="/listings/my-bookings">
+                  <i class="fa-regular fa-calendar-check text-success"></i> My Bookings
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="/listings/new">
+                  <i class="fa-solid fa-house-medical text-warning"></i> Host a Stay
+                </a>
+              </li>
+              <li><hr class="dropdown-divider"></li>
+              <li>
+                <a class="dropdown-item text-danger" href="/logout">
+                  <i class="fa-solid fa-arrow-right-from-bracket"></i> Log Out
+                </a>
+              </li>
+            </ul>
+          </div>
         <% } else { %>
-          <li class="nav-item"><a class="nav-link" href="/logout"><b>Log Out</b></a></li>
+          <a class="btn btn-glass btn-sm px-3 py-2" href="/login">Log in</a>
+          <a class="btn btn-spatial btn-sm px-3 py-2" href="/signup">Sign up</a>
         <% } %>
-      </ul>
-
-    </div>
-  </div>
-</nav> -->
-
-
-<nav class="navbar bg-white border-bottom sticky-top">
-  <div class="container-fluid">
-    <a class="navbar-brand" href="/listings"><i class="fa-regular fa-compass"></i></a>
-
-    <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-
-    <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
-      <div class="offcanvas-header border-bottom">
-        <h5 class="offcanvas-title" id="offcanvasNavbarLabel">Menu</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-      </div>
-      
-      <div class="offcanvas-body">
-        <form class="d-flex mb-4" role="search" action="/listings" method="GET">
-          <input class="form-control rounded-pill me-2" type="search" placeholder="Search Location..." aria-label="Search">
-          <button class="btn btn-outline-success rounded-circle" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
-        </form>
-
-        <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
-          <li class="nav-item">
-            <a class="nav-link" href="/listings">Explore</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="/listings/new">Add new</a>
-          </li>
-          
-          <hr class="my-2"> <% if(!currentUser) { %>
-            <li class="nav-item"><a class="nav-link" href="/signup"><b>Signup</b></a></li>
-            <li class="nav-item"><a class="nav-link" href="/login"><b>Login</b></a></li>
-          <% } else { %>
-            <li class="nav-item"><a class="nav-link" href="/logout"><b>Log Out</b></a></li>
-          <% } %>
-        </ul>
       </div>
     </div>
+  </nav>
+</header>
+
+<!-- Mobile Spatial Offcanvas Menu -->
+<div
+  class="offcanvas offcanvas-start spatial-offcanvas"
+  tabindex="-1"
+  id="spatialOffcanvas"
+  aria-labelledby="spatialOffcanvasLabel"
+>
+  <div class="offcanvas-header border-bottom border-secondary border-opacity-25">
+    <a class="brand-lockup" href="/listings" id="spatialOffcanvasLabel">
+      <span class="brand-orb"><i class="fa-regular fa-compass"></i></span>
+      <span class="brand-wordmark">Stay<span>Nest</span></span>
+    </a>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
   </div>
-</nav>
+
+  <div class="offcanvas-body d-flex flex-column gap-3">
+    <form class="spatial-search-bar w-100" role="search" action="/listings" method="GET">
+      <input
+        class="spatial-search-input"
+        type="search"
+        name="q"
+        value="<%= typeof searchQuery !== 'undefined' ? searchQuery : '' %>"
+        placeholder="Search destinations..."
+        aria-label="Search destinations"
+      >
+      <button class="spatial-search-btn" type="submit" aria-label="Search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+    </form>
+
+    <% if (currentUser) { %>
+      <a href="/profile" class="glass-panel p-3 text-decoration-none d-flex align-items-center gap-3">
+        <% if (currentUser.avatar && currentUser.avatar.url) { %>
+          <img src="<%= currentUser.avatar.url %>" alt="Avatar" class="avatar-chip" style="width:44px;height:44px;">
+        <% } else { %>
+          <span class="avatar-chip" style="width:44px;height:44px;font-size:1.1rem;">
+            <%= (currentUser.fullName || currentUser.username || 'U').charAt(0).toUpperCase() %>
+          </span>
+        <% } %>
+        <div>
+          <div class="fw-bold text-white"><%= currentUser.fullName || currentUser.username %></div>
+          <div class="text-spatial-muted small">@<%= currentUser.username %> &middot; View Profile</div>
+        </div>
+      </a>
+    <% } %>
+
+    <nav class="d-flex flex-column gap-1">
+      <a class="spatial-nav-link" href="/listings"><i class="fa-solid fa-earth-americas"></i> Explore Stays</a>
+      <a class="spatial-nav-link" href="/listings/new"><i class="fa-solid fa-plus"></i> Host a Stay</a>
+      <% if (currentUser) { %>
+        <a class="spatial-nav-link" href="/profile"><i class="fa-regular fa-user"></i> My Profile</a>
+        <a class="spatial-nav-link" href="/listings/my-bookings"><i class="fa-regular fa-calendar-check"></i> My Bookings</a>
+        <hr class="border-secondary border-opacity-25 my-2">
+        <a class="spatial-nav-link text-danger" href="/logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Log Out</a>
+      <% } else { %>
+        <hr class="border-secondary border-opacity-25 my-2">
+        <div class="d-grid gap-2 mt-1">
+          <a class="btn btn-glass" href="/login">Log in</a>
+          <a class="btn btn-spatial" href="/signup">Sign up</a>
+        </div>
+      <% } %>
+    </nav>
+  </div>
+</div>

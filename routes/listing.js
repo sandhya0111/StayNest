@@ -114,8 +114,8 @@ router.route("/:id")
     .put(
         isLoggedIn,
         isOwner,
-        validateListing,
         upload.single("listing[image]"),
+        validateListing,
         wrapAsync(listingController.updateListing)
     )
     .delete(

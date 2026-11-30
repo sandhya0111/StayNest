@@ -6,8 +6,38 @@ const userSchema = new Schema({
   email: {
     type: String,
     required: true
+  },
+  fullName: {
+    type: String,
+    default: ""
+  },
+  bio: {
+    type: String,
+    default: ""
+  },
+  location: {
+    type: String,
+    default: ""
+  },
+  phone: {
+    type: String,
+    default: ""
+  },
+  avatar: {
+    url: {
+      type: String,
+      default: ""
+    },
+    filename: {
+      type: String,
+      default: ""
+    }
+  },
+  joinedAt: {
+    type: Date,
+    default: Date.now
   }
 });
 
 userSchema.plugin(passportLocalMongoose); // now a function
-module.exports = mongoose.model('user',userSchema);
+module.exports = mongoose.model('user', userSchema);

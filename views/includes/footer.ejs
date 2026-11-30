@@ -1,16 +1,25 @@
-<footer>
-  <div class="f-info">
-    <div class="f-info-socials">
-      <i class="fa-brands fa-square-facebook"></i>
-      <i class="fa-brands fa-square-instagram"></i>
-      <i class="fa-brands fa-linkedin"></i>
+<footer class="spatial-footer">
+  <div class="spatial-footer-inner">
+    <div class="d-flex align-items-center gap-3">
+      <span class="brand-orb" style="width:32px;height:32px;border-radius:10px;font-size:0.95rem;">
+        <i class="fa-regular fa-compass"></i>
+      </span>
+      <div>
+        <div class="fw-bold text-white small">StayNest</div>
+        <div class="text-spatial-muted" style="font-size: 0.78rem;">&copy; <%= new Date().getFullYear() %> StayNest Private Limited</div>
+      </div>
     </div>
 
-    <div class="f-brand">&copy stayNest Private Limited</div>
-
-    <div class="f-info-links">
+    <div class="d-flex align-items-center gap-4 small">
+      <a href="/listings">Explore</a>
       <a href="/privacy">Privacy</a>
       <a href="/terms">Terms</a>
+    </div>
+
+    <div class="d-flex align-items-center gap-3 fs-5 text-spatial-secondary">
+      <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+      <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
     </div>
   </div>
 </footer>

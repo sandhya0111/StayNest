@@ -26,7 +26,11 @@ module.exports.saveRedirectUrl=(req,res,next)=>{
 module.exports.isOwner= async(req,res,next)=>{
     let{id}=(req.params);
     let hotel=await Listing.findById(id);
-    if(!(res.locals.currentUser&&res.locals.currentUser._id.equals(hotel.owner._id))){ 
+    if(!hotel){
+        req.flash("error","Listing not found");
+        return res.redirect("/listings");
+    }
+    if(!(res.locals.currentUser && hotel.owner && res.locals.currentUser._id.equals(hotel.owner._id))){ 
     req.flash("error","you are not the owner")
     return res.redirect(`/listings/${id}`);
     }

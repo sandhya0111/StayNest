@@ -1,61 +1,95 @@
-<% layout('/layouts/boilerplate')%>
-<div class="container mt-5">
-    <h2 class="mb-4">My Bookings</h2>
+<% layout('/layouts/boilerplate') -%>
 
-    <% if (bookings.length === 0) { %>
-        <p>You haven't booked any stays yet.</p>
-        <a href="/listings" class="btn btn-primary">Explore Listings</a>
-    <% } else { %>
-        <div class="row">
-            <% bookings.forEach(booking => { %>
-                <div class="col-md-6 mb-4">
-                    <div class="card">
-                        <% if (booking.listing) { %>
-                            <img
-                                src="<%= booking.listing.image.url %>"
-                                class="card-img-top"
-                                alt="Property image"
-                                style="height: 220px; object-fit: cover;"
-                            >
-                        <% } %>
-
-                        <div class="card-body">
-                            <h5 class="card-title">
-                                <%= booking.listing
-                                    ? booking.listing.title
-                                    : "Property unavailable" %>
-                            </h5>
-
-                            <p>
-                                <strong>Check-in:</strong>
-                                <%= booking.startDate.toLocaleDateString("en-IN") %>
-                            </p>
-
-                            <p>
-                                <strong>Check-out:</strong>
-                                <%= booking.endDate.toLocaleDateString("en-IN") %>
-                            </p>
-
-                            <p>
-                                <strong>Nights:</strong> <%= booking.nights %>
-                            </p>
-
-                            <p>
-                                <strong>Estimated total:</strong>
-                                ₹<%= booking.totalPrice.toLocaleString("en-IN") %>
-                            </p>
-
-                            <a
-                                href="/listings/<%= booking.listing ? booking.listing._id : '' %>"
-                                class="btn btn-outline-primary"
-                                <% if (!booking.listing) { %>style="pointer-events:none;"<% } %>
-                            >
-                                View Property
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            <% }); %>
-        </div>
-    <% } %>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+  <div>
+    <span class="hero-eyebrow mb-2">
+      <i class="fa-regular fa-calendar-check"></i> Your Trips
+    </span>
+    <h1 class="h2 fw-bold mt-2 mb-0">My Bookings</h1>
+  </div>
+  <a href="/listings" class="btn btn-spatial">
+    <i class="fa-solid fa-compass me-1"></i> Explore More Stays
+  </a>
 </div>
+
+<% if (bookings.length === 0) { %>
+  <div class="glass-panel p-5 text-center my-4">
+    <div class="brand-orb mx-auto mb-3" style="width:58px;height:58px;font-size:1.5rem;">
+      <i class="fa-regular fa-suitcase-rolling"></i>
+    </div>
+    <h3 class="fw-bold mb-2">No trips booked yet</h3>
+    <p class="text-spatial-muted mb-4">
+      When you reserve a villa, cabin, or loft on StayNest, your trip itinerary will appear here.
+    </p>
+    <a href="/listings" class="btn btn-spatial px-4">Discover Stays</a>
+  </div>
+<% } else { %>
+  <div class="row row-cols-1 row-cols-md-2 g-4">
+    <% bookings.forEach((booking) => { %>
+      <%
+        const now = new Date();
+        now.setHours(0, 0, 0, 0);
+        const isUpcoming = booking.endDate >= now;
+      %>
+      <div class="col">
+        <div class="spatial-card h-100 d-flex flex-column">
+          <% if (booking.listing) { %>
+            <div class="listing-media-wrap" style="height: 210px;">
+              <img
+                src="<%= booking.listing.image && booking.listing.image.url ? booking.listing.image.url : '' %>"
+                alt="<%= booking.listing.title %>"
+              />
+              <div class="listing-media-overlay"></div>
+              <span class="listing-badge-top">
+                <i class="fa-solid fa-circle me-1 <%= isUpcoming ? 'text-success' : 'text-secondary' %>" style="font-size:0.55rem;"></i>
+                <%= isUpcoming ? 'Upcoming Stay' : 'Completed' %>
+              </span>
+              <span class="listing-price-float">
+                &#8377;<%= booking.totalPrice.toLocaleString("en-IN") %>
+                <span class="small fw-normal text-spatial-secondary">total</span>
+              </span>
+            </div>
+          <% } %>
+
+          <div class="p-4 d-flex flex-column flex-grow-1">
+            <h4 class="fw-bold mb-1">
+              <%= booking.listing ? booking.listing.title : "Property unavailable" %>
+            </h4>
+            <% if (booking.listing && booking.listing.location) { %>
+              <p class="text-spatial-muted small mb-3">
+                <i class="fa-solid fa-location-dot text-danger me-1"></i>
+                <%= booking.listing.location %><%= booking.listing.country ? ', ' + booking.listing.country : '' %>
+              </p>
+            <% } %>
+
+            <div class="row g-2 p-3 rounded-4 bg-white bg-opacity-5 border border-white border-opacity-10 mb-3 small">
+              <div class="col-4">
+                <div class="text-spatial-muted">Check-in</div>
+                <div class="fw-semibold text-white"><%= booking.startDate.toLocaleDateString("en-IN") %></div>
+              </div>
+              <div class="col-4">
+                <div class="text-spatial-muted">Check-out</div>
+                <div class="fw-semibold text-white"><%= booking.endDate.toLocaleDateString("en-IN") %></div>
+              </div>
+              <div class="col-4">
+                <div class="text-spatial-muted">Duration</div>
+                <div class="fw-semibold text-info"><%= booking.nights %> <%= booking.nights === 1 ? 'night' : 'nights' %></div>
+              </div>
+            </div>
+
+            <div class="mt-auto d-flex justify-content-between align-items-center">
+              <span class="text-spatial-secondary small">
+                Estimated total: <strong class="text-white">&#8377;<%= booking.totalPrice.toLocaleString("en-IN") %></strong>
+              </span>
+              <% if (booking.listing) { %>
+                <a href="/listings/<%= booking.listing._id %>" class="btn btn-glass btn-sm px-3">
+                  View Property
+                </a>
+              <% } %>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% }); %>
+  </div>
+<% } %>

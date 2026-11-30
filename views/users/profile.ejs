@@ -1,0 +1,333 @@
+<% layout('/layouts/boilerplate') -%>
+
+<%
+  const displayName = profileUser.fullName || profileUser.username;
+  const avatarUrl = profileUser.avatar && profileUser.avatar.url ? profileUser.avatar.url : "";
+  const joinedStr = profileUser.joinedAt
+    ? new Date(profileUser.joinedAt).toLocaleDateString("en-IN", { month: "short", year: "numeric" })
+    : "Member";
+
+  const avatarPresets = [
+    "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=240&q=80",
+    "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=240&q=80",
+    "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=240&q=80",
+    "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=240&q=80",
+  ];
+%>
+
+<!-- Spatial Profile Hero Card -->
+<section class="glass-panel-strong p-4 p-md-5 mb-4">
+  <div class="row align-items-center g-4">
+    <div class="col-lg-8">
+      <div class="d-flex flex-column flex-sm-row align-items-sm-center gap-4">
+        <% if (avatarUrl) { %>
+          <img src="<%= avatarUrl %>" alt="<%= displayName %>" class="profile-avatar-xl" />
+        <% } else { %>
+          <div class="profile-avatar-xl">
+            <%= displayName.charAt(0).toUpperCase() %>
+          </div>
+        <% } %>
+
+        <div>
+          <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+            <span class="hero-eyebrow">
+              <i class="fa-solid fa-badge-check"></i> StayNest Member
+            </span>
+            <span class="text-spatial-muted small">Joined <%= joinedStr %></span>
+          </div>
+          <h1 class="h2 fw-bold mb-1"><%= displayName %></h1>
+          <div class="text-info small fw-semibold mb-2">
+            @<%= profileUser.username %> &middot; <%= profileUser.email %>
+          </div>
+          <% if (profileUser.location) { %>
+            <div class="text-spatial-muted small mb-2">
+              <i class="fa-solid fa-location-dot text-danger me-1"></i> <%= profileUser.location %>
+            </div>
+          <% } %>
+          <p class="text-spatial-secondary small mb-0" style="max-width: 560px;">
+            <%= profileUser.bio || "Add a short bio in Edit Profile so hosts and guests can get to know you better." %>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4 d-flex flex-wrap justify-content-lg-end gap-2">
+      <a href="/listings/new" class="btn btn-spatial">
+        <i class="fa-solid fa-plus me-1"></i> Host a Stay
+      </a>
+      <button
+        class="btn btn-glass"
+        type="button"
+        onclick="document.getElementById('edit-profile-tab').click()"
+      >
+        <i class="fa-regular fa-pen-to-square me-1"></i> Edit Profile
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Spatial KPI Strip -->
+<section class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="glass-panel p-4 d-flex align-items-center justify-content-between">
+      <div>
+        <div class="text-spatial-muted small fw-semibold text-uppercase">Stays Hosted</div>
+        <div class="display-6 fw-bold text-white mt-1"><%= myListings.length %></div>
+      </div>
+      <div class="brand-orb" style="width:48px;height:48px;">
+        <i class="fa-solid fa-house"></i>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="glass-panel p-4 d-flex align-items-center justify-content-between">
+      <div>
+        <div class="text-spatial-muted small fw-semibold text-uppercase">Trips Booked</div>
+        <div class="display-6 fw-bold text-white mt-1"><%= myBookings.length %></div>
+      </div>
+      <div class="brand-orb" style="width:48px;height:48px;background:linear-gradient(135deg,#6366f1,#22d3ee);">
+        <i class="fa-regular fa-calendar-check"></i>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="glass-panel p-4 d-flex align-items-center justify-content-between">
+      <div>
+        <div class="text-spatial-muted small fw-semibold text-uppercase">Reviews Shared</div>
+        <div class="display-6 fw-bold text-white mt-1"><%= myReviews.length %></div>
+      </div>
+      <div class="brand-orb" style="width:48px;height:48px;background:linear-gradient(135deg,#f59e0b,#ef4444);">
+        <i class="fa-solid fa-star"></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Tabbed Workspace -->
+<ul class="nav nav-pills spatial-tabs gap-2 mb-4" id="profileTabs" role="tablist">
+  <li class="nav-item" role="presentation">
+    <button class="nav-link active" id="stays-tab" data-bs-toggle="pill" data-bs-target="#tab-stays" type="button" role="tab">
+      <i class="fa-solid fa-house me-1"></i> My Stays (<%= myListings.length %>)
+    </button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button class="nav-link" id="bookings-tab" data-bs-toggle="pill" data-bs-target="#tab-bookings" type="button" role="tab">
+      <i class="fa-regular fa-calendar-check me-1"></i> My Bookings (<%= myBookings.length %>)
+    </button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button class="nav-link" id="reviews-tab" data-bs-toggle="pill" data-bs-target="#tab-reviews" type="button" role="tab">
+      <i class="fa-solid fa-star me-1"></i> My Reviews (<%= myReviews.length %>)
+    </button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button class="nav-link" id="edit-profile-tab" data-bs-toggle="pill" data-bs-target="#tab-edit" type="button" role="tab">
+      <i class="fa-solid fa-sliders me-1"></i> Edit Profile
+    </button>
+  </li>
+</ul>
+
+<div class="tab-content">
+  <!-- My Stays Tab -->
+  <div class="tab-pane fade show active" id="tab-stays" role="tabpanel">
+    <% if (myListings.length === 0) { %>
+      <div class="glass-panel p-5 text-center">
+        <h4 class="fw-bold mb-2">You haven't hosted any stays yet</h4>
+        <p class="text-spatial-muted mb-4">Publish your first property on StayNest and welcome travelers worldwide.</p>
+        <a href="/listings/new" class="btn btn-spatial">Host Your First Stay</a>
+      </div>
+    <% } else { %>
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        <% for (const stay of myListings) { %>
+          <div class="col">
+            <div class="spatial-card h-100 d-flex flex-column">
+              <div class="listing-media-wrap" style="height: 195px;">
+                <img src="<%= stay.image && stay.image.url ? stay.image.url : '' %>" alt="<%= stay.title %>" />
+                <div class="listing-media-overlay"></div>
+                <span class="listing-price-float">&#8377;<%= stay.price ? stay.price.toLocaleString("en-IN") : "N/A" %>/night</span>
+              </div>
+              <div class="p-3 d-flex flex-column flex-grow-1">
+                <h5 class="fw-bold mb-1"><%= stay.title %></h5>
+                <p class="text-spatial-muted small mb-3"><%= stay.location %>, <%= stay.country %></p>
+                <div class="mt-auto d-flex gap-2">
+                  <a href="/listings/<%= stay._id %>" class="btn btn-glass btn-sm flex-grow-1">View</a>
+                  <a href="/listings/<%= stay._id %>/edit" class="btn btn-spatial btn-sm flex-grow-1">Edit</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        <% } %>
+      </div>
+    <% } %>
+  </div>
+
+  <!-- My Bookings Tab -->
+  <div class="tab-pane fade" id="tab-bookings" role="tabpanel">
+    <% if (myBookings.length === 0) { %>
+      <div class="glass-panel p-5 text-center">
+        <h4 class="fw-bold mb-2">No bookings yet</h4>
+        <p class="text-spatial-muted mb-4">Explore curated stays and reserve your next getaway.</p>
+        <a href="/listings" class="btn btn-spatial">Explore Stays</a>
+      </div>
+    <% } else { %>
+      <div class="row row-cols-1 row-cols-md-2 g-4">
+        <% for (const b of myBookings) { %>
+          <div class="col">
+            <div class="glass-panel p-4 h-100 d-flex flex-column justify-content-between">
+              <div>
+                <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                  <h5 class="fw-bold mb-0"><%= b.listing ? b.listing.title : "Property unavailable" %></h5>
+                  <span class="badge rounded-pill bg-info bg-opacity-20 text-info px-3 py-1"><%= b.nights %> nights</span>
+                </div>
+                <p class="text-spatial-muted small mb-3">
+                  <%= b.startDate.toLocaleDateString("en-IN") %> &rarr; <%= b.endDate.toLocaleDateString("en-IN") %>
+                </p>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-2 border-top border-white border-opacity-10">
+                <span class="fw-bold text-white">&#8377;<%= b.totalPrice.toLocaleString("en-IN") %></span>
+                <% if (b.listing) { %>
+                  <a href="/listings/<%= b.listing._id %>" class="btn btn-glass btn-sm">View Stay</a>
+                <% } %>
+              </div>
+            </div>
+          </div>
+        <% } %>
+      </div>
+    <% } %>
+  </div>
+
+  <!-- My Reviews Tab -->
+  <div class="tab-pane fade" id="tab-reviews" role="tabpanel">
+    <% if (myReviews.length === 0) { %>
+      <div class="glass-panel p-5 text-center">
+        <h4 class="fw-bold mb-2">No reviews written yet</h4>
+        <p class="text-spatial-muted mb-0">After checking out a stay, share a star rating and review on its page.</p>
+      </div>
+    <% } else { %>
+      <div class="row g-3">
+        <% for (const r of myReviews) { %>
+          <div class="col-md-6">
+            <div class="glass-panel p-4 h-100">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <p class="starability-result mb-0" data-rating="<%= r.rating %>"></p>
+                <span class="text-spatial-muted small">
+                  <%= r.createdAt ? new Date(r.createdAt).toLocaleDateString("en-IN") : "" %>
+                </span>
+              </div>
+              <p class="text-spatial-secondary mb-0"><%= r.comment %></p>
+            </div>
+          </div>
+        <% } %>
+      </div>
+    <% } %>
+  </div>
+
+  <!-- Edit Profile Tab -->
+  <div class="tab-pane fade" id="tab-edit" role="tabpanel">
+    <div class="glass-panel-strong p-4 p-md-5">
+      <h4 class="fw-bold mb-1">Customize Your Profile</h4>
+      <p class="text-spatial-muted small mb-4">Update your display name, bio, location, and spatial avatar.</p>
+
+      <form action="/profile?_method=PUT" method="POST" enctype="multipart/form-data" class="needs-validation" novalidate>
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <label for="fullName" class="form-label">Full Name</label>
+            <input
+              type="text"
+              id="fullName"
+              name="fullName"
+              value="<%= profileUser.fullName || '' %>"
+              placeholder="Your display name"
+              class="form-control"
+            />
+          </div>
+          <div class="col-md-6">
+            <label for="email" class="form-label">Email Address</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              value="<%= profileUser.email || '' %>"
+              class="form-control"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <label for="location" class="form-label">Location</label>
+            <input
+              type="text"
+              id="location"
+              name="location"
+              value="<%= profileUser.location || '' %>"
+              placeholder="e.g., Bengaluru, India"
+              class="form-control"
+            />
+          </div>
+          <div class="col-md-6">
+            <label for="phone" class="form-label">Phone (Optional)</label>
+            <input
+              type="text"
+              id="phone"
+              name="phone"
+              value="<%= profileUser.phone || '' %>"
+              placeholder="+91 98765 43210"
+              class="form-control"
+            />
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label for="bio" class="form-label">About You</label>
+          <textarea
+            id="bio"
+            name="bio"
+            rows="3"
+            placeholder="Tell guests and hosts about your travel style..."
+            class="form-control"
+          ><%= profileUser.bio || '' %></textarea>
+        </div>
+
+        <div class="row g-3 mb-4 align-items-center">
+          <div class="col-md-6">
+            <label for="avatarUpload" class="form-label">Upload Profile Photo</label>
+            <input type="file" id="avatarUpload" name="avatar" accept="image/*" class="form-control" />
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label d-block">Or Choose a Curated Avatar</label>
+            <input type="hidden" id="avatarPresetInput" name="avatarPreset" value="" />
+            <div class="d-flex flex-wrap gap-2">
+              <% for (const preset of avatarPresets) { %>
+                <button
+                  type="button"
+                  class="preset-avatar-btn <%= avatarUrl === preset ? 'selected' : '' %>"
+                  onclick="selectPresetAvatar(this, '<%= preset %>')"
+                  title="Use this avatar"
+                >
+                  <img src="<%= preset %>" alt="Preset avatar" />
+                </button>
+              <% } %>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-spatial px-4">
+          <i class="fa-solid fa-check me-1"></i> Save Profile Changes
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  function selectPresetAvatar(btn, url) {
+    document.querySelectorAll(".preset-avatar-btn").forEach((el) => el.classList.remove("selected"));
+    btn.classList.add("selected");
+    document.getElementById("avatarPresetInput").value = url;
+  }
+</script>

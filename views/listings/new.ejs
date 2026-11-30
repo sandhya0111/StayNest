@@ -1,72 +1,103 @@
-<% layout('/layouts/boilerplate')%>
+<% layout('/layouts/boilerplate') -%>
 
-<div class="row">
-    <div class="col-6 offset-3">
-      <h3>Register Your Hotel</h3>
-      <BR>
-    <form method="post" action="/listings" class=" needs-validation" enctype="multipart/form-data" novalidate>
+<%
+  const categories = [
+    "Trending",
+    "Room",
+    "Iconic cities",
+    "Mountains",
+    "Castles",
+    "Pools",
+    "Farms",
+    "Camping",
+    "Arctic",
+    "Beach",
+  ];
+%>
 
-        <!-- title -->
+<div class="row justify-content-center my-3">
+  <div class="col-lg-7 col-md-9">
+    <div class="glass-panel-strong p-4 p-md-5">
+      <div class="mb-4">
+        <span class="hero-eyebrow mb-2">
+          <i class="fa-solid fa-house-medical"></i> Host on StayNest
+        </span>
+        <h2 class="fw-bold mt-2 mb-1">Register Your Stay</h2>
+        <p class="text-spatial-muted small mb-0">Share your space with travelers looking for unforgettable environments.</p>
+      </div>
+
+      <form method="POST" action="/listings" class="needs-validation" enctype="multipart/form-data" novalidate>
         <div class="mb-3">
-             <label for="title"  class="form-label">Enter title</label>
-            <input name="listing[title]" placeholder="Enter title" type="text" id="title" class="form-control" required/>
-            <div class="valid-feedback">
-              Looks good!
-             </div>
-        </div>
-
-
-        <!-- description -->
-        <div class="mb-3">
-            <label for="description"  class="form-label">Description</label>
-           <textarea name="listing[description]" id="description"  class="form-control" required></textarea>
-           <div class="invalid-feedback">
-                  please write a short description
-            </div>
-        </div>
-
-        <!-- image -->
-        <DIV class="mb-3">
-            <label for="image"  class="form-label"> upload Image</label>
-            <input name="listing[image]" type="file"  class="form-control">
+          <label for="title" class="form-label">Property Title</label>
+          <input
+            name="listing[title]"
+            placeholder="e.g., Glass Cliff Villa Overlooking the Bay"
+            type="text"
+            id="title"
+            class="form-control"
             required
-        </DIV> 
-
-
-        <!-- for price and country in same line -->
-        <div class="row">
-            
-        <div class="mb-3 col-md-4">
-            <label for="price"  class="form-label">price</label>
-            <input name="listing[price]" placeholder="1500"  class="form-control" id ="price" required >
-            <div class="invalid-feedback">
-                 Please Enter a valid price.
-            </div>
+          />
+          <div class="valid-feedback">Looks good!</div>
+          <div class="invalid-feedback">Please enter a title for your stay.</div>
         </div>
 
-
-        <div class="mb-3 col-md-8">
-             <label for="country"  class="form-label">Country</label>
-             <input name="listing[country]" placeholder="India" type="text" class="form-control" id="country" required>
-             <div class="invalid-feedback">
-                   Please Enter the country name.
-              </div>
-        </div>
-       
-        </div>
-
-        <!-- location -->
         <div class="mb-3">
-             <label for="location"  class="form-label">Location</label>
-              <input name="listing[location]" placeholder="jaipur,rajasthan" type="text" class="form-control" id="location" required> 
-              <div class="invalid-feedback">
-                   Location Required
-              </div>
+          <label for="description" class="form-label">Description</label>
+          <textarea
+            name="listing[description]"
+            id="description"
+            rows="4"
+            placeholder="Describe the ambiance, views, amenities, and what makes this stay special..."
+            class="form-control"
+            required
+          ></textarea>
+          <div class="invalid-feedback">Please write a short description.</div>
         </div>
 
-        <button class="btn btn-dark add-btn">Add</button>
-                             
-   
-    </form>
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <label for="image" class="form-label">Upload Cover Image</label>
+            <input name="listing[image]" id="image" type="file" accept="image/*" class="form-control" required />
+            <div class="invalid-feedback">Please upload an image for your listing.</div>
+          </div>
+
+          <div class="col-md-6">
+            <label for="category" class="form-label">Category</label>
+            <select name="listing[category]" id="category" class="form-select">
+              <% for (const cat of categories) { %>
+                <option value="<%= cat %>"><%= cat %></option>
+              <% } %>
+            </select>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-md-4">
+            <label for="price" class="form-label">Price / Night (&#8377;)</label>
+            <input name="listing[price]" placeholder="2500" type="number" min="0" class="form-control" id="price" required />
+            <div class="invalid-feedback">Please enter a valid price.</div>
+          </div>
+
+          <div class="col-md-8">
+            <label for="country" class="form-label">Country</label>
+            <input name="listing[country]" placeholder="India" type="text" class="form-control" id="country" required />
+            <div class="invalid-feedback">Please enter the country name.</div>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label for="location" class="form-label">Location / City</label>
+          <input name="listing[location]" placeholder="Jaipur, Rajasthan" type="text" class="form-control" id="location" required />
+          <div class="invalid-feedback">Location is required.</div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center gap-2">
+          <a href="/listings" class="btn btn-glass">Cancel</a>
+          <button class="btn btn-spatial px-4" type="submit">
+            <i class="fa-solid fa-plus me-1"></i> Publish Stay
+          </button>
+        </div>
+      </form>
     </div>
+  </div>
 </div>

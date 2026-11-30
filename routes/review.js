@@ -17,7 +17,7 @@ const validateReview=(req,res,next)=>{
 }
 
   //review
-  router.post("/",validateReview,isLoggedIn,wrapAsync(reviewController.createReview));
+  router.post("/", isLoggedIn, validateReview, wrapAsync(reviewController.createReview));
 
 
   //delete route

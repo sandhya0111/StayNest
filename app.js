@@ -80,6 +80,8 @@ app.use((req, res, next) => {
   res.locals.success = req.flash("success");
   res.locals.error = req.flash("error");
   res.locals.currentUser = req.user;
+  res.locals.searchQuery = req.query.q || "";
+  res.locals.activeCategory = req.query.category || "Trending";
   next();
 });
 
@@ -103,6 +105,14 @@ app.get("/", (req, res) => {
 app.use("/listings", listingRouter);
 app.use("/listings/:id/reviews", reviewRouter);
 app.use("/", userRouter);
+
+app.get("/privacy", (req, res) => {
+  res.render("legal.ejs", { pageType: "privacy" });
+});
+
+app.get("/terms", (req, res) => {
+  res.render("legal.ejs", { pageType: "terms" });
+});
 
 
 

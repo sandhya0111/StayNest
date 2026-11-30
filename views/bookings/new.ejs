@@ -1,36 +1,102 @@
-<% layout('/layouts/boilerplate')%>
-<div class="container mt-5">
-    <h2>Book Your Stay</h2>
+<% layout('/layouts/boilerplate') -%>
 
-   <form action="/listings/<%= listing.id %>/book" method="POST">
+<div class="row justify-content-center my-3 g-4">
+  <div class="col-lg-5">
+    <div class="glass-panel p-3 p-md-4 h-100">
+      <img
+        src="<%= listing.image && listing.image.url ? listing.image.url : '' %>"
+        alt="<%= listing.title %>"
+        class="rounded-4 mb-3"
+        style="width: 100%; height: 220px; object-fit: cover;"
+      />
+      <h4 class="fw-bold mb-1"><%= listing.title %></h4>
+      <p class="text-spatial-muted small mb-3">
+        <i class="fa-solid fa-location-dot text-danger me-1"></i>
+        <%= listing.location %>, <%= listing.country %>
+      </p>
+      <div class="p-3 rounded-4 bg-white bg-opacity-5 border border-white border-opacity-10">
+        <div class="text-spatial-muted small">Nightly Rate</div>
+        <div class="h4 fw-bold text-white mb-0">
+          &#8377;<%= listing.price ? listing.price.toLocaleString("en-IN") : "N/A" %>
+          <span class="fs-6 fw-normal text-spatial-muted">/ night</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="glass-panel-strong p-4 p-md-5">
+      <span class="hero-eyebrow mb-2">
+        <i class="fa-regular fa-calendar-check"></i> Instant Reservation
+      </span>
+      <h2 class="fw-bold mt-2 mb-4">Book Your Stay</h2>
+
+      <form action="/listings/<%= listing.id %>/book" method="POST" class="needs-validation" novalidate>
         <div class="mb-3">
-            <label for="startDate" class="form-label">
-                Check-in Date
-            </label>
-            <input
-                type="date"
-                id="startDate"
-                name="startDate"
-                class="form-control"
-                required
-            >
+          <label for="startDate" class="form-label">Check-in Date</label>
+          <input type="date" id="startDate" name="startDate" class="form-control" required>
+          <div class="invalid-feedback">Please select a check-in date.</div>
         </div>
 
-        <div class="mb-3">
-            <label for="endDate" class="form-label">
-                Check-out Date
-            </label>
-            <input
-                type="date"
-                id="endDate"
-                name="endDate"
-                class="form-control"
-                required
-            >
+        <div class="mb-4">
+          <label for="endDate" class="form-label">Check-out Date</label>
+          <input type="date" id="endDate" name="endDate" class="form-control" required>
+          <div class="invalid-feedback">Please select a check-out date.</div>
         </div>
 
-        <button type="submit" class="btn btn-primary">
-            Confirm Booking    
-        </button>
-    </form>
+        <div id="fullBookSummary" class="p-3 rounded-4 bg-white bg-opacity-5 border border-white border-opacity-10 mb-4 d-none">
+          <div class="d-flex justify-content-between text-spatial-secondary small mb-1">
+            <span>Stay duration</span>
+            <span><strong id="fullNights" class="text-white">0</strong> nights</span>
+          </div>
+          <div class="d-flex justify-content-between fw-bold text-white fs-5 pt-2 border-top border-white border-opacity-10">
+            <span>Estimated Total</span>
+            <span>&#8377;<span id="fullTotal">0</span></span>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-between gap-2">
+          <a href="/listings/<%= listing.id %>" class="btn btn-glass">Back</a>
+          <button type="submit" class="btn btn-spatial px-4">
+            Confirm Booking
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
 </div>
+
+<script>
+  (() => {
+    const rate = Number("<%= listing.price || 0 %>");
+    const s = document.getElementById("startDate");
+    const e = document.getElementById("endDate");
+    const box = document.getElementById("fullBookSummary");
+    const nEl = document.getElementById("fullNights");
+    const tEl = document.getElementById("fullTotal");
+
+    const today = new Date().toISOString().split("T")[0];
+    s.min = today;
+    e.min = today;
+
+    function recalc() {
+      if (!s.value || !e.value) return box.classList.add("d-none");
+      const d1 = new Date(s.value + "T00:00:00");
+      const d2 = new Date(e.value + "T00:00:00");
+      const nights = Math.round((d2 - d1) / (1000 * 60 * 60 * 24));
+      if (nights > 0 && rate > 0) {
+        nEl.textContent = nights;
+        tEl.textContent = (nights * rate).toLocaleString("en-IN");
+        box.classList.remove("d-none");
+      } else {
+        box.classList.add("d-none");
+      }
+    }
+
+    s.addEventListener("change", () => {
+      if (s.value) e.min = s.value;
+      recalc();
+    });
+    e.addEventListener("change", recalc);
+  })();
+</script>

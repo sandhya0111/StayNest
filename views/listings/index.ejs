@@ -1,213 +1,219 @@
 <% layout('/layouts/boilerplate') -%>
-<style>
-  .tax-info{
-    display: none;
-  }
- 
-  /* Glass Effect Background */
-.filter-navbar {
-    background: rgba(255, 255, 255, 0.8);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-    padding: 1rem 0;
-    z-index: 1000;
-}
 
-/* Horizontal Scroll Container */
-.filter-container {
-    display: flex;
-    align-items: center;
-    overflow: hidden;
-    flex-grow: 1;
-    position: relative;
-}
+<%
+  const categories = [
+    { name: "Trending", icon: "fa-solid fa-fire" },
+    { name: "Room", icon: "fa-solid fa-bed" },
+    { name: "Iconic cities", icon: "fa-solid fa-mountain-city" },
+    { name: "Mountains", icon: "fa-solid fa-mountain" },
+    { name: "Castles", icon: "fa-brands fa-fort-awesome" },
+    { name: "Pools", icon: "fa-solid fa-person-swimming" },
+    { name: "Farms", icon: "fa-solid fa-cow" },
+    { name: "Camping", icon: "fa-solid fa-campground" },
+    { name: "Arctic", icon: "fa-solid fa-snowflake" },
+    { name: "Beach", icon: "fa-solid fa-umbrella-beach" },
+  ];
+  const selectedCat = typeof category !== "undefined" && category ? category : "Trending";
+  const currentQuery = typeof q !== "undefined" && q ? q : "";
+%>
 
-.filter-scroll-wrapper {
-    display: flex;
-    overflow-x: auto;
-    scroll-behavior: smooth;
-    gap: 2rem;
-    padding: 10px;
-}
-
-/* Hide Scrollbar but keep functionality */
-.filter-scroll-wrapper::-webkit-scrollbar {
-    display: none;
-}
-
-/* The Individual Icons */
-.filter-item {
-    text-align: center;
-    min-width: fit-content;
-    color: #6a6a6a;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    cursor: pointer;
-    border-bottom: 2px solid transparent;
-    padding-bottom: 8px;
-}
-
-.filter-item i {
-    font-size: 1.4rem;
-    display: block;
-    margin-bottom: 6px;
-}
-
-.filter-item span {
-    font-size: 0.75rem;
-    font-weight: 500;
-}
-
-/* Hover & Active States */
-.filter-item:hover {
-    color: #000;
-    transform: translateY(-2px);
-    border-bottom: 2px solid #ddd;
-}
-
-.filter-item.active {
-    color: #000;
-    border-bottom: 2px solid #000;
-}
-
-/* Floating Tax Toggle */
-.tax-toggle-box {
-    margin-left: 20px;
-    padding: 12px 20px;
-    border: 1px solid #ddd;
-    border-radius: 12px;
-    background: white;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-}
-  
-</style>
-
-
-<nav class="navbar navbar-expand-lg sticky-top filter-navbar">
-  <div class="container-fluid">
-    
-    <div class="filter-container">
-      <div class="filter-scroll-wrapper" id="filterScroll">
-        
-        <div class="filter-item active">
-          <i class="fa-solid fa-fire"></i>
-          <span>Trending</span>
-        </div>
-
-        <div class="filter-item">
-          <i class="fa-solid fa-bed"></i>
-          <span>Room</span>
-        </div>
-
-        <div class="filter-item">
-          <i class="fa-solid fa-mountain-city"></i>
-          <span>Iconic cities</span>
-        </div>
-
-        <div class="filter-item">
-          <i class="fa-solid fa-mountain"></i>
-          <span>Mountains</span>
-        </div>
-
-        <div class="filter-item">
-          <i class="fa-brands fa-fort-awesome"></i>
-          <span>Castles</span>
-        </div>
-
-        <div class="filter-item">
-          <i class="fa-solid fa-person-swimming"></i>
-          <span>Pools</span>
-        </div>
-
-        <div class="filter-item">
-          <i class="fa-solid fa-cow"></i>
-          <span>Farms</span>
-        </div>
-
-        <div class="filter-item">
-          <i class="fa-solid fa-campground"></i>
-          <span>Camping</span>
-        </div>
-
-        <div class="filter-item">
-          <i class="fa-solid fa-snowflake"></i>
-          <span>Arctic</span>
-        </div>
-
-        <div class="filter-item">
-          <i class="fa-solid fa-umbrella-beach"></i>
-          <span>Beach</span>
-        </div>
+<!-- Spatial Hero Banner -->
+<section class="spatial-hero glass-panel">
+  <div class="row align-items-center g-4">
+    <div class="col-lg-8">
+      <span class="hero-eyebrow mb-3">
+        <i class="fa-solid fa-sparkles"></i> Spatial Hospitality
+      </span>
+      <h1 class="display-5 fw-bold mt-2 mb-3" style="letter-spacing: -0.03em;">
+        Discover stays framed in <span class="text-gradient">depth &amp; serenity</span>
+      </h1>
+      <p class="text-spatial-secondary mb-4 fs-6" style="max-width: 600px;">
+        Curated villas, cliffside retreats, alpine chalets, and urban lofts across the world — designed for seamless booking.
+      </p>
+      <div class="d-flex flex-wrap gap-2">
+        <a href="#stays-grid" class="btn btn-spatial">
+          <i class="fa-solid fa-compass me-1"></i> Explore Stays
+        </a>
+        <% if (currentUser) { %>
+          <a href="/listings/new" class="btn btn-glass">
+            <i class="fa-solid fa-plus me-1"></i> Host Your Place
+          </a>
+          <a href="/profile" class="btn btn-glass">
+            <i class="fa-regular fa-user me-1"></i> Open Profile
+          </a>
+        <% } else { %>
+          <a href="/signup" class="btn btn-glass">
+            <i class="fa-regular fa-user me-1"></i> Join StayNest
+          </a>
+        <% } %>
       </div>
     </div>
 
-    <div class="tax-toggle-box">
-      <div class="form-check form-switch form-check-reverse">
-        <input class="form-check-input shadow-none" type="checkbox" role="switch" id="amazingTaxSwitch">
-        <label class="form-check-label d-none d-md-inline" for="amazingTaxSwitch">Display total after taxes</label>
+    <div class="col-lg-4">
+      <div class="glass-panel-strong p-3 p-md-4 rounded-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <span class="small text-spatial-muted fw-semibold text-uppercase">Live Discovery</span>
+          <span class="badge rounded-pill text-bg-success bg-opacity-25 text-info border border-info border-opacity-25 px-3 py-1">
+            <%= arr.length %> <%= arr.length === 1 ? 'Stay' : 'Stays' %>
+          </span>
+        </div>
+        <div class="d-grid gap-2 small text-spatial-secondary">
+          <div class="d-flex align-items-center gap-2">
+            <i class="fa-solid fa-shield-halved text-info"></i>
+            <span>Verified hosts &amp; instant night calculations</span>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <i class="fa-solid fa-map-location-dot text-warning"></i>
+            <span>Interactive spatial maps on every stay</span>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <i class="fa-solid fa-star text-danger"></i>
+            <span>Authentic guest ratings &amp; reviews</span>
+          </div>
+        </div>
       </div>
     </div>
-
   </div>
-</nav>
+</section>
 
+<!-- Floating Spatial Category & Tax Filter Dock -->
+<div class="filter-dock">
+  <div class="d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center justify-content-between gap-2">
+    <div class="filter-scroll-wrapper flex-grow-1">
+      <% for (const cat of categories) { %>
+        <%
+          const params = new URLSearchParams();
+          if (cat.name !== "Trending") params.set("category", cat.name);
+          if (currentQuery) params.set("q", currentQuery);
+          const href = "/listings" + (params.toString() ? "?" + params.toString() : "");
+        %>
+        <a
+          href="<%= href %>"
+          class="filter-pill <%= selectedCat === cat.name ? 'active' : '' %>"
+        >
+          <i class="<%= cat.icon %>"></i>
+          <span><%= cat.name %></span>
+        </a>
+      <% } %>
+    </div>
 
-
-<div class="row row-cols-lg-3 row-cols-md-3 row-cols-sm-1 mt-3">
-    <% for (let el of arr) { %>
-        <div class="col">
-            <div class="card listing-card" style="width:20rem;">
-
-                <a href="/listings/<%= el._id %>" class="listings-link">
-                    <img
-                        src="<%= el.image.url %>"
-                        class="card-img-top"
-                        alt="hotel_image"
-                        style="height:20rem;"
-                    />
-                </a>
-
-                <div class="card-body">
-                    <p class="card-text">
-                        <b><%= el.title %></b>
-                  
-                    </p>
-
-
-                    <p><%= el.description %></p>
-
-                    <p>
-                        &#8377; <%= el.price ? el.price.toLocaleString("en-IN") : "N/A" %>/night
-                        <i class="tax-info">&nbsp;&nbsp;+18% GST</i>
-                    </p>
-
-                    <a href="/listings/<%= el.id %>/book" class="btn btn-primary">
-                        Book Now
-                    </a>
-                </div>
-
-            </div>
+    <div class="d-flex align-items-center justify-content-end gap-2">
+      <% if (currentQuery || (selectedCat && selectedCat !== "Trending")) { %>
+        <a href="/listings" class="btn btn-glass btn-sm py-2 px-3">
+          <i class="fa-solid fa-xmark me-1"></i> Reset
+        </a>
+      <% } %>
+      <div class="tax-toggle-pill">
+        <label class="form-check-label small fw-semibold text-spatial-secondary mb-0" for="amazingTaxSwitch">
+          Total after 18% tax
+        </label>
+        <div class="form-check form-switch m-0">
+          <input class="form-check-input shadow-none" type="checkbox" role="switch" id="amazingTaxSwitch">
         </div>
-    <% } %>
+      </div>
+    </div>
+  </div>
 </div>
 
+<% if (currentQuery) { %>
+  <div class="mb-3 d-flex align-items-center justify-content-between flex-wrap gap-2">
+    <p class="mb-0 text-spatial-secondary">
+      Showing results for <span class="text-white fw-bold">"<%= currentQuery %>"</span>
+      <% if (selectedCat && selectedCat !== "Trending") { %>
+        in <span class="text-info fw-semibold"><%= selectedCat %></span>
+      <% } %>
+    </p>
+  </div>
+<% } %>
 
+<!-- Listings Grid -->
+<section id="stays-grid">
+  <% if (arr.length === 0) { %>
+    <div class="glass-panel p-5 text-center my-4">
+      <div class="brand-orb mx-auto mb-3" style="width:58px;height:58px;font-size:1.5rem;">
+        <i class="fa-solid fa-magnifying-glass-location"></i>
+      </div>
+      <h3 class="fw-bold mb-2">No stays matched your filter</h3>
+      <p class="text-spatial-muted mb-4">
+        Try clearing your search or switching to another destination category.
+      </p>
+      <a href="/listings" class="btn btn-spatial">Show All Stays</a>
+    </div>
+  <% } else { %>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+      <% for (let el of arr) { %>
+        <% const basePrice = Number(el.price) || 0; %>
+        <div class="col">
+          <article class="spatial-card h-100 d-flex flex-column">
+            <a href="/listings/<%= el._id %>" class="text-decoration-none">
+              <div class="listing-media-wrap">
+                <img
+                  src="<%= el.image && el.image.url ? el.image.url : 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80' %>"
+                  alt="<%= el.title %>"
+                  loading="lazy"
+                />
+                <div class="listing-media-overlay"></div>
+                <span class="listing-badge-top">
+                  <i class="fa-solid fa-location-dot text-danger me-1"></i>
+                  <%= el.location || 'Featured' %><%= el.country ? ', ' + el.country : '' %>
+                </span>
+                <span class="listing-price-float" data-base-price="<%= basePrice %>">
+                  &#8377; <span class="price-val"><%= basePrice ? basePrice.toLocaleString("en-IN") : "N/A" %></span>
+                  <span class="fw-normal text-spatial-secondary small">/night</span>
+                  <span class="tax-info d-none text-info small fw-normal ms-1">(incl. 18% GST)</span>
+                </span>
+              </div>
+            </a>
 
-  
+            <div class="p-3 pt-3 d-flex flex-column flex-grow-1">
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                <a href="/listings/<%= el._id %>" class="text-decoration-none text-white">
+                  <h5 class="fw-bold mb-0" style="font-size: 1.08rem;"><%= el.title %></h5>
+                </a>
+                <% if (el.category) { %>
+                  <span class="badge rounded-pill bg-white bg-opacity-10 text-spatial-secondary border border-white border-opacity-10 fw-medium" style="font-size: 0.7rem;">
+                    <%= el.category %>
+                  </span>
+                <% } %>
+              </div>
 
+              <p class="text-spatial-muted small line-clamp-2 mb-3 flex-grow-1">
+                <%= el.description %>
+              </p>
 
- <script>
-  let taxSwitch= document.getElementById("amazingTaxSwitch")
-  taxSwitch.addEventListener("click",()=>{
-      let taxInfo=document.getElementsByClassName("tax-info");
-      
+              <div class="d-flex align-items-center justify-content-between gap-2 pt-2 border-top border-white border-opacity-10">
+                <a href="/listings/<%= el._id %>" class="btn btn-glass btn-sm px-3">
+                  Details <i class="fa-solid fa-arrow-right ms-1"></i>
+                </a>
+                <a href="/listings/<%= el._id %>/book" class="btn btn-spatial btn-sm px-3">
+                  Book Now
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      <% } %>
+    </div>
+  <% } %>
+</section>
 
-      for(info of taxInfo){
-        if(info.style.display!="inline"){
-          info.style.display="inline";
-        }else{
-          info.style.display="none";
+<script>
+  const taxSwitch = document.getElementById("amazingTaxSwitch");
+  if (taxSwitch) {
+    taxSwitch.addEventListener("change", () => {
+      const includeTax = taxSwitch.checked;
+      document.querySelectorAll(".listing-price-float").forEach((pill) => {
+        const base = Number(pill.dataset.basePrice || 0);
+        const valEl = pill.querySelector(".price-val");
+        const taxBadge = pill.querySelector(".tax-info");
+        if (!base || !valEl) return;
+
+        const finalPrice = includeTax ? Math.round(base * 1.18) : base;
+        valEl.textContent = finalPrice.toLocaleString("en-IN");
+        if (taxBadge) {
+          taxBadge.classList.toggle("d-none", !includeTax);
         }
-      }
-  });
-
- </script>
+      });
+    });
+  }
+</script>

@@ -1,97 +1,321 @@
 <% layout('/layouts/boilerplate') -%>
 
-<div class="row mt-3" > 
-    <div class="col-8 offset-3">
-        <h3><%=hotel.title%></h3>
-    </div>
-    <div class="card col-6 offset-3 show-card listing-card">
-      <img src="<%=hotel.image.url%>" class="card-img-top show-img" alt="hotel_image">
-   <div class="card-body">
-    
-    <p class="card-text">
-        <P>owned by:<%= hotel.owner.username %></P>
-       <P> <%=hotel.description%></P>
-       <p>&#8377; <%= hotel.price ? hotel.price.toLocaleString("en-IN") : "N/A" %>/night </P>
+<%
+  const isListingOwner = currentUser && hotel.owner && currentUser._id.equals(hotel.owner._id);
+  const hostName = hotel.owner ? (hotel.owner.fullName || hotel.owner.username) : "StayNest Host";
+  const hostUsername = hotel.owner ? hotel.owner.username : "";
+  const reviewCount = hotel.reviews ? hotel.reviews.length : 0;
+  const avgRating = reviewCount
+    ? (hotel.reviews.reduce((sum, r) => sum + (Number(r.rating) || 0), 0) / reviewCount).toFixed(1)
+    : null;
+%>
 
-        LOCATION: <%=hotel.location%><br>
-         COUNTRY : <%=hotel.country%>
-    </p>
-    
+<div class="mb-3">
+  <a href="/listings" class="btn btn-glass btn-sm">
+    <i class="fa-solid fa-arrow-left me-1"></i> Back to Stays
+  </a>
+</div>
+
+<div class="row g-4">
+  <!-- Left Main Showcase -->
+  <div class="col-lg-8">
+    <div class="glass-panel p-3 p-md-4 mb-4">
+      <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-3">
+        <div>
+          <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+            <% if (hotel.category) { %>
+              <span class="badge rounded-pill bg-white bg-opacity-10 border border-white border-opacity-15 text-info px-3 py-1">
+                <%= hotel.category %>
+              </span>
+            <% } %>
+            <% if (avgRating) { %>
+              <span class="badge rounded-pill bg-warning bg-opacity-20 border border-warning border-opacity-25 text-warning px-3 py-1">
+                <i class="fa-solid fa-star me-1"></i><%= avgRating %> (<%= reviewCount %>)
+              </span>
+            <% } %>
+          </div>
+          <h1 class="h2 fw-bold mb-1"><%= hotel.title %></h1>
+          <p class="text-spatial-muted mb-0">
+            <i class="fa-solid fa-location-dot text-danger me-1"></i>
+            <%= hotel.location %>, <%= hotel.country %>
+          </p>
+        </div>
+
+        <% if (isListingOwner) { %>
+          <div class="d-flex gap-2">
+            <a href="/listings/<%= hotel._id %>/edit" class="btn btn-glass btn-sm px-3">
+              <i class="fa-regular fa-pen-to-square me-1"></i> Edit
+            </a>
+            <form method="POST" action="/listings/<%= hotel._id %>?_method=DELETE" class="m-0">
+              <button class="btn btn-danger-glass btn-sm px-3" type="submit">
+                <i class="fa-regular fa-trash-can me-1"></i> Delete
+              </button>
+            </form>
+          </div>
+        <% } %>
+      </div>
+
+      <img
+        src="<%= hotel.image && hotel.image.url ? hotel.image.url : 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80' %>"
+        class="show-hero-img mb-4"
+        alt="<%= hotel.title %>"
+      />
+
+      <!-- Host Row -->
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 p-3 rounded-4 bg-white bg-opacity-5 border border-white border-opacity-10 mb-4">
+        <div class="d-flex align-items-center gap-3">
+          <% if (hotel.owner && hotel.owner.avatar && hotel.owner.avatar.url) { %>
+            <img src="<%= hotel.owner.avatar.url %>" alt="Host" class="avatar-chip" style="width:46px;height:46px;">
+          <% } else { %>
+            <span class="avatar-chip" style="width:46px;height:46px;font-size:1.15rem;">
+              <%= hostName.charAt(0).toUpperCase() %>
+            </span>
+          <% } %>
+          <div>
+            <div class="text-spatial-muted small">Hosted by</div>
+            <div class="fw-bold text-white"><%= hostName %></div>
+          </div>
+        </div>
+        <% if (hostUsername) { %>
+          <a href="/users/<%= hostUsername %>" class="btn btn-glass btn-sm">
+            View Host Profile
+          </a>
+        <% } %>
+      </div>
+
+      <h5 class="fw-bold mb-2">About this space</h5>
+      <p class="text-spatial-secondary mb-0" style="line-height: 1.75;">
+        <%= hotel.description %>
+      </p>
+    </div>
+
+    <!-- Interactive Map Card -->
+    <div class="glass-panel p-3 p-md-4 mb-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+          <h4 class="fw-bold mb-0">Where you will be</h4>
+          <p class="text-spatial-muted small mb-0"><%= hotel.location %>, <%= hotel.country %></p>
+        </div>
+        <span class="badge rounded-pill bg-white bg-opacity-10 text-spatial-secondary px-3 py-2">
+          <i class="fa-solid fa-compass text-danger me-1"></i> Spatial Map
+        </span>
+      </div>
+      <div id="map" class="spatial-map-frame"></div>
+    </div>
+
+    <!-- Reviews Section -->
+    <div class="glass-panel p-3 p-md-4">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4 class="fw-bold mb-0">
+          Ratings &amp; Reviews
+          <span class="text-spatial-muted fs-6 fw-normal ms-1">(<%= reviewCount %>)</span>
+        </h4>
+      </div>
+
+      <% if (currentUser) { %>
+        <form
+          class="mb-4 p-3 p-md-4 rounded-4 bg-white bg-opacity-5 border border-white border-opacity-10 needs-validation"
+          method="POST"
+          action="/listings/<%= hotel._id %>/reviews"
+          novalidate
+        >
+          <h6 class="fw-bold mb-3">Share your stay experience</h6>
+          <div class="mb-3">
+            <label class="form-label d-block" for="rating">Rating</label>
+            <fieldset class="starability-slot">
+              <input type="radio" id="no-rate" class="input-no-rate" name="review[rating]" value="5" checked aria-label="No rating." />
+              <input type="radio" id="first-rate1" name="review[rating]" value="1" />
+              <label for="first-rate1" title="Terrible">1 star</label>
+              <input type="radio" id="first-rate2" name="review[rating]" value="2" />
+              <label for="first-rate2" title="Not good">2 stars</label>
+              <input type="radio" id="first-rate3" name="review[rating]" value="3" />
+              <label for="first-rate3" title="Average">3 stars</label>
+              <input type="radio" id="first-rate4" name="review[rating]" value="4" />
+              <label for="first-rate4" title="Very good">4 stars</label>
+              <input type="radio" id="first-rate5" name="review[rating]" value="5" />
+              <label for="first-rate5" title="Amazing">5 stars</label>
+            </fieldset>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="comment">Your Review</label>
+            <textarea
+              class="form-control"
+              name="review[comment]"
+              id="comment"
+              rows="3"
+              placeholder="What stood out about the location, comfort, or host?"
+              required
+            ></textarea>
+            <div class="invalid-feedback">Please write a short comment for your review.</div>
+          </div>
+
+          <button class="btn btn-spatial btn-sm px-4" type="submit">Submit Review</button>
+        </form>
+      <% } else { %>
+        <div class="p-3 rounded-4 bg-white bg-opacity-5 border border-white border-opacity-10 mb-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <span class="text-spatial-secondary small">Want to leave a review for this stay?</span>
+          <a href="/login" class="btn btn-glass btn-sm">Log in to Review</a>
+        </div>
+      <% } %>
+
+      <% if (reviewCount === 0) { %>
+        <p class="text-spatial-muted mb-0">No reviews yet. Be the first guest to share feedback!</p>
+      <% } else { %>
+        <div class="row g-3">
+          <% for (let review of hotel.reviews) { %>
+            <% const isReviewAuthor = currentUser && review.author && currentUser._id.equals(review.author._id); %>
+            <div class="col-md-6">
+              <div class="p-3 rounded-4 bg-white bg-opacity-5 border border-white border-opacity-10 h-100 d-flex flex-column justify-content-between">
+                <div>
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="fw-bold text-white">
+                      @<%= review.author ? review.author.username : "guest" %>
+                    </span>
+                    <% if (isReviewAuthor) { %>
+                      <form method="POST" action="/listings/<%= hotel._id %>/reviews/<%= review._id %>?_method=DELETE" class="m-0">
+                        <button class="btn btn-danger-glass btn-sm py-1 px-2" type="submit" aria-label="Delete review">
+                          <i class="fa-regular fa-trash-can small"></i>
+                        </button>
+                      </form>
+                    <% } %>
+                  </div>
+                  <p class="starability-result mb-2" data-rating="<%= review.rating %>"></p>
+                  <p class="text-spatial-secondary small mb-0"><%= review.comment %></p>
+                </div>
+              </div>
+            </div>
+          <% } %>
+        </div>
+      <% } %>
+    </div>
+  </div>
+
+  <!-- Right Floating Spatial Booking Panel -->
+  <div class="col-lg-4">
+    <div class="glass-panel-strong p-4 booking-dock">
+      <div class="d-flex justify-content-between align-items-baseline mb-3">
+        <div>
+          <span class="h3 fw-bold text-white">&#8377; <%= hotel.price ? hotel.price.toLocaleString("en-IN") : "N/A" %></span>
+          <span class="text-spatial-muted">/ night</span>
+        </div>
+        <% if (avgRating) { %>
+          <span class="small text-warning fw-semibold">
+            <i class="fa-solid fa-star me-1"></i><%= avgRating %>
+          </span>
+        <% } %>
+      </div>
+
+      <form action="/listings/<%= hotel._id %>/book" method="POST" class="needs-validation" novalidate>
+        <div class="mb-3">
+          <label for="quickStartDate" class="form-label">Check-in Date</label>
+          <input type="date" id="quickStartDate" name="startDate" class="form-control" required>
+          <div class="invalid-feedback">Select a valid check-in date.</div>
+        </div>
+
+        <div class="mb-3">
+          <label for="quickEndDate" class="form-label">Check-out Date</label>
+          <input type="date" id="quickEndDate" name="endDate" class="form-control" required>
+          <div class="invalid-feedback">Select a valid check-out date.</div>
+        </div>
+
+        <div id="bookingEstimateBox" class="p-3 rounded-4 bg-white bg-opacity-5 border border-white border-opacity-10 mb-3 d-none">
+          <div class="d-flex justify-content-between small text-spatial-secondary mb-1">
+            <span><span id="estNights">0</span> nights</span>
+            <span>&#8377;<span id="estSubtotal">0</span></span>
+          </div>
+          <div class="d-flex justify-content-between fw-bold text-white pt-2 border-top border-white border-opacity-10">
+            <span>Estimated Total</span>
+            <span>&#8377;<span id="estTotal">0</span></span>
+          </div>
+        </div>
+
+        <div class="d-grid gap-2">
+          <button type="submit" class="btn btn-spatial py-2">
+            Reserve Stay
+          </button>
+          <a href="/listings/<%= hotel._id %>/book" class="btn btn-glass py-2 text-center">
+            Open Full Booking View
+          </a>
+        </div>
+      </form>
+    </div>
   </div>
 </div>
-<% if(currentUser&&currentUser._id.equals(hotel.owner._id)){ %>
-     <div class="btns">
-       <a href="/listings/<%=hotel._id%>/edit" class="btn btn-dark col-1 offset-3 edit-btn">edit</a>
-    <form method="post" action="/listings/<%=hotel._id%>?_method=DELETE">
-        <button class="btn btn-dark offset-3">delete</button>
-    </form>
-    </div>
-    <% } %>
-    <% if(currentUser){  %>
-    <div class="col-8 offset-3">
-        <hr>
-    <h4>Leave a Review</h4>
-    <form class="mb-3 mt-3 needs-validation" method="post" action="/listings/<%=hotel._id%>/reviews"  novalidate>
-    <div class="mb-3 mt-3">
-     <label  class="form-label" for="rating">Rating</label>
 
-        <fieldset class="starability-slot">
-            <input type="radio" id="no-rate" class="input-no-rate" name="review[rating]" value="1" checked aria-label="No rating." />
-            <input type="radio" id="first-rate1" name="review[rating]" value="1" />
-            <label for="first-rate1" title="Terrible">1 star</label>
-            <input type="radio" id="first-rate2" name="review[rating]" value="2" />
-            <label for="first-rate2" title="Not good">2 stars</label>
-            <input type="radio" id="first-rate3" name="review[rating]" value="3" />
-            <label for="first-rate3" title="Average">3 stars</label>
-            <input type="radio" id="first-rate4" name="review[rating]" value="4" />
-            <label for="first-rate4" title="Very good">4 stars</label>
-            <input type="radio" id="first-rate5" name="review[rating]" value="5" />
-            <label for="first-rate5" title="Amazing">5 stars</label>
-        </fieldset>
-    </div>   
-        <div class="mb-3 mt-3">
-            <label  class="form-label" for="comment">comment</label>
-            <textarea  class="form-control" name="review[comment]" id="comment" cols="30" rows="5" required></textarea>
-            <div class="invalid-feedback">
-                  please submit some comments for review
-            </div>
-        </div>
-        <button class="btn btn-outline-dark">submit</button>
-    </form>
-    </div>
-    <% } %>
-     <hr>
-      <div class="col-8 offset-3">
-    <h4>Rating and Reviews</h4>
-    <div class="row">
-     <% for(review of hotel.reviews){ %>
-            <div class="card mb-3 col-5 ms-3">
-                <div class="card-body">
-                  <h5 class="card-title">@<%= review.author.username%></h5>
-                  <p class="starability-result card-text" data-rating=<%= review.rating%>></p>
+<script>
+  // Dynamic booking price estimator
+  (() => {
+    const pricePerNight = Number("<%= hotel.price || 0 %>");
+    const startInput = document.getElementById("quickStartDate");
+    const endInput = document.getElementById("quickEndDate");
+    const box = document.getElementById("bookingEstimateBox");
+    const estNights = document.getElementById("estNights");
+    const estSubtotal = document.getElementById("estSubtotal");
+    const estTotal = document.getElementById("estTotal");
 
-                  <p class="card-text"><%= review.comment %></p>
-                </div>
-                <form class="mb-3" method="post" action="/listings/<%=hotel._id%>/reviews/<%= review._id %>?_method=DELETE">
-                    <button class="btn btn-sm btn-dark mb-3">delete</button>
-                </form>
-            </div>
-        <% } %>
-       
-    </div>
-    </div>
+    const todayStr = new Date().toISOString().split("T")[0];
+    if (startInput) startInput.min = todayStr;
+    if (endInput) endInput.min = todayStr;
 
-     <div class="col-8 offset-3">
-        <h3>where you will be</h3>
-        <div id="map" style="width: 80%; height: 300px"></div>
-            <script>
-            const map = new maplibregl.Map({
-                style: 'https://tiles.openfreemap.org/styles/liberty',
-                center: [77.1025,28.7041], //longitude and latitude
-                zoom: 9.5,
-                container: 'map',
-            })
-            </script>
-         </div>
-    </div>
-  
+    function updateEstimate() {
+      if (!startInput.value || !endInput.value) {
+        box.classList.add("d-none");
+        return;
+      }
+      const d1 = new Date(startInput.value + "T00:00:00");
+      const d2 = new Date(endInput.value + "T00:00:00");
+      const nights = Math.round((d2 - d1) / (1000 * 60 * 60 * 24));
+      if (nights > 0 && pricePerNight > 0) {
+        const total = nights * pricePerNight;
+        estNights.textContent = nights;
+        estSubtotal.textContent = total.toLocaleString("en-IN");
+        estTotal.textContent = total.toLocaleString("en-IN");
+        box.classList.remove("d-none");
+      } else {
+        box.classList.add("d-none");
+      }
+    }
+
+    startInput?.addEventListener("change", () => {
+      if (startInput.value) endInput.min = startInput.value;
+      updateEstimate();
+    });
+    endInput?.addEventListener("change", updateEstimate);
+  })();
+
+  // MapLibre with Nominatim geocoding + marker
+  (async () => {
+    const defaultCoords = [77.1025, 28.7041];
+    let coords = defaultCoords;
+    const placeQuery = `<%= (hotel.location || '') + ', ' + (hotel.country || '') %>`.trim();
+
+    try {
+      if (placeQuery && placeQuery !== ",") {
+        const resp = await fetch(
+          `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(placeQuery)}`
+        );
+        const data = await resp.json();
+        if (Array.isArray(data) && data.length > 0) {
+          coords = [parseFloat(data[0].lon), parseFloat(data[0].lat)];
+        }
+      }
+    } catch (_) {}
+
+    const map = new maplibregl.Map({
+      style: "https://tiles.openfreemap.org/styles/liberty",
+      center: coords,
+      zoom: 10.5,
+      container: "map",
+    });
+
+    new maplibregl.Marker({ color: "#ff385c" })
+      .setLngLat(coords)
+      .setPopup(
+        new maplibregl.Popup({ offset: 25 }).setHTML(
+          `<div style="color:#0f172a;font-family:inherit;"><strong><%= hotel.title.replace(/"/g, '&quot;') %></strong><br><small><%= (hotel.location || '') %></small></div>`
+        )
+      )
+      .addTo(map);
+  })();
+</script>

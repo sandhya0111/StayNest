@@ -34,6 +34,22 @@ const listingSchema=mongoose.Schema({
      owner:{
           type:Schema.Types.ObjectId,
             ref:"user"
+     },
+     category:{
+          type:String,
+          enum: [
+            "Trending",
+            "Room",
+            "Iconic cities",
+            "Mountains",
+            "Castles",
+            "Pools",
+            "Farms",
+            "Camping",
+            "Arctic",
+            "Beach"
+          ],
+          default: "Trending"
      }
 
 })
