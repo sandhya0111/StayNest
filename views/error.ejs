@@ -2,10 +2,8 @@
 
 <div class="row justify-content-center my-5">
   <div class="col-md-7 col-lg-6">
-    <div class="glass-panel-strong p-5 text-center">
-      <div class="brand-orb mx-auto mb-3" style="width:62px;height:62px;font-size:1.6rem;">
-        <i class="fa-solid fa-triangle-exclamation"></i>
-      </div>
+    <div class="glass-panel-strong p-5 text-center reveal-up">
+      <%- include("includes/emptyIllo.ejs", { illoType: "error" }) %>
       <h3 class="fw-bold mb-2">Something went off course</h3>
       <p class="text-spatial-secondary mb-4"><%= err.message %></p>
       <a href="/listings" class="btn btn-spatial px-4">Return to Explore</a>

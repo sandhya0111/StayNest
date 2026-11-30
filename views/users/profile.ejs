@@ -134,6 +134,7 @@
   <div class="tab-pane fade show active" id="tab-stays" role="tabpanel">
     <% if (myListings.length === 0) { %>
       <div class="glass-panel p-5 text-center">
+        <%- include("../includes/emptyIllo.ejs", { illoType: "search" }) %>
         <h4 class="fw-bold mb-2">You haven't hosted any stays yet</h4>
         <p class="text-spatial-muted mb-4">Publish your first property on StayNest and welcome travelers worldwide.</p>
         <a href="/listings/new" class="btn btn-spatial">Host Your First Stay</a>
@@ -167,6 +168,7 @@
   <div class="tab-pane fade" id="tab-bookings" role="tabpanel">
     <% if (myBookings.length === 0) { %>
       <div class="glass-panel p-5 text-center">
+        <%- include("../includes/emptyIllo.ejs", { illoType: "trips" }) %>
         <h4 class="fw-bold mb-2">No bookings yet</h4>
         <p class="text-spatial-muted mb-4">Explore curated stays and reserve your next getaway.</p>
         <a href="/listings" class="btn btn-spatial">Explore Stays</a>
