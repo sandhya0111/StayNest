@@ -24,12 +24,12 @@
         <div>
           <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
             <% if (hotel.category) { %>
-              <span class="badge rounded-pill bg-white bg-opacity-10 border border-white border-opacity-15 text-info px-3 py-1">
+              <span class="badge rounded-pill spatial-badge-info px-3 py-1">
                 <%= hotel.category %>
               </span>
             <% } %>
             <% if (avgRating) { %>
-              <span class="badge rounded-pill bg-warning bg-opacity-20 border border-warning border-opacity-25 text-warning px-3 py-1">
+              <span class="badge rounded-pill spatial-badge-warning px-3 py-1">
                 <i class="fa-solid fa-star me-1"></i><%= avgRating %> (<%= reviewCount %>)
               </span>
             <% } %>
@@ -62,7 +62,7 @@
       />
 
       <!-- Host Row -->
-      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 p-3 rounded-4 bg-white bg-opacity-5 border border-white border-opacity-10 mb-4">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 p-3 rounded-4 spatial-inset mb-4">
         <div class="d-flex align-items-center gap-3">
           <% if (hotel.owner && hotel.owner.avatar && hotel.owner.avatar.url) { %>
             <img src="<%= hotel.owner.avatar.url %>" alt="Host" class="avatar-chip" style="width:46px;height:46px;">
@@ -96,7 +96,7 @@
           <h4 class="fw-bold mb-0">Where you will be</h4>
           <p class="text-spatial-muted small mb-0"><%= hotel.location %>, <%= hotel.country %></p>
         </div>
-        <span class="badge rounded-pill bg-white bg-opacity-10 text-spatial-secondary px-3 py-2">
+        <span class="badge rounded-pill spatial-badge px-3 py-2">
           <i class="fa-solid fa-compass text-danger me-1"></i> Spatial Map
         </span>
       </div>
@@ -114,7 +114,7 @@
 
       <% if (currentUser) { %>
         <form
-          class="mb-4 p-3 p-md-4 rounded-4 bg-white bg-opacity-5 border border-white border-opacity-10 needs-validation"
+          class="mb-4 p-3 p-md-4 rounded-4 spatial-inset needs-validation"
           method="POST"
           action="/listings/<%= hotel._id %>/reviews"
           novalidate
@@ -153,7 +153,7 @@
           <button class="btn btn-spatial btn-sm px-4" type="submit">Submit Review</button>
         </form>
       <% } else { %>
-        <div class="p-3 rounded-4 bg-white bg-opacity-5 border border-white border-opacity-10 mb-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div class="p-3 rounded-4 spatial-inset mb-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
           <span class="text-spatial-secondary small">Want to leave a review for this stay?</span>
           <a href="/login" class="btn btn-glass btn-sm">Log in to Review</a>
         </div>
@@ -166,7 +166,7 @@
           <% for (let review of hotel.reviews) { %>
             <% const isReviewAuthor = currentUser && review.author && currentUser._id.equals(review.author._id); %>
             <div class="col-md-6">
-              <div class="p-3 rounded-4 bg-white bg-opacity-5 border border-white border-opacity-10 h-100 d-flex flex-column justify-content-between">
+              <div class="p-3 rounded-4 spatial-inset h-100 d-flex flex-column justify-content-between">
                 <div>
                   <div class="d-flex justify-content-between align-items-center mb-2">
                     <span class="fw-bold text-white">
@@ -219,7 +219,7 @@
           <div class="invalid-feedback">Select a valid check-out date.</div>
         </div>
 
-        <div id="bookingEstimateBox" class="p-3 rounded-4 bg-white bg-opacity-5 border border-white border-opacity-10 mb-3 d-none">
+        <div id="bookingEstimateBox" class="p-3 rounded-4 spatial-inset mb-3 d-none">
           <div class="d-flex justify-content-between small text-spatial-secondary mb-1">
             <span><span id="estNights">0</span> nights</span>
             <span>&#8377;<span id="estSubtotal">0</span></span>

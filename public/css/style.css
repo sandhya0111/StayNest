@@ -195,6 +195,50 @@ body {
   color: var(--text-secondary) !important;
 }
 
+/* ---------- Spatial Inset & Badge Surfaces (Safe Contrast) ---------- */
+.spatial-inset {
+  background: rgba(255, 255, 255, 0.055) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: var(--text-primary);
+}
+
+.spatial-badge {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  color: var(--text-secondary) !important;
+}
+
+.spatial-badge-info {
+  background: rgba(34, 211, 238, 0.16) !important;
+  border: 1px solid rgba(34, 211, 238, 0.36) !important;
+  color: #67e8f9 !important;
+}
+
+.spatial-badge-warning {
+  background: rgba(245, 158, 11, 0.18) !important;
+  border: 1px solid rgba(245, 158, 11, 0.38) !important;
+  color: #fcd34d !important;
+}
+
+.spatial-badge-success {
+  background: rgba(16, 185, 129, 0.18) !important;
+  border: 1px solid rgba(16, 185, 129, 0.38) !important;
+  color: #6ee7b7 !important;
+}
+
+/* Safety overrides for custom opacity utilities */
+.bg-opacity-5 {
+  --bs-bg-opacity: 0.05 !important;
+}
+
+.bg-opacity-20 {
+  --bs-bg-opacity: 0.2 !important;
+}
+
+.border-opacity-15 {
+  --bs-border-opacity: 0.15 !important;
+}
+
 /* ---------- Buttons & Pills ---------- */
 .btn-spatial {
   background: var(--accent-grad) !important;

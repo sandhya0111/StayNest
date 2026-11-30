@@ -14,7 +14,7 @@
         <i class="fa-solid fa-location-dot text-danger me-1"></i>
         <%= listing.location %>, <%= listing.country %>
       </p>
-      <div class="p-3 rounded-4 bg-white bg-opacity-5 border border-white border-opacity-10">
+      <div class="p-3 rounded-4 spatial-inset">
         <div class="text-spatial-muted small">Nightly Rate</div>
         <div class="h4 fw-bold text-white mb-0">
           &#8377;<%= listing.price ? listing.price.toLocaleString("en-IN") : "N/A" %>
@@ -44,7 +44,7 @@
           <div class="invalid-feedback">Please select a check-out date.</div>
         </div>
 
-        <div id="fullBookSummary" class="p-3 rounded-4 bg-white bg-opacity-5 border border-white border-opacity-10 mb-4 d-none">
+        <div id="fullBookSummary" class="p-3 rounded-4 spatial-inset mb-4 d-none">
           <div class="d-flex justify-content-between text-spatial-secondary small mb-1">
             <span>Stay duration</span>
             <span><strong id="fullNights" class="text-white">0</strong> nights</span>
