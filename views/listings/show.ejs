@@ -306,36 +306,80 @@
   })();
 
   (async () => {
+    const mapToken = <%- JSON.stringify(typeof mapToken !== 'undefined' ? mapToken : '') %>;
+    const placeQuery = <%- JSON.stringify(((hotel.location || '') + ', ' + (hotel.country || '')).trim()) %>;
+    const popupTitle = <%- JSON.stringify(hotel.title || 'StayNest Property') %>;
+    const popupLocation = <%- JSON.stringify(hotel.location || '') %>;
     const defaultCoords = [77.1025, 28.7041];
     let coords = defaultCoords;
-    const placeQuery = `<%= (hotel.location || '') + ', ' + (hotel.country || '') %>`.trim();
 
-    try {
-      if (placeQuery && placeQuery !== ",") {
-        const resp = await fetch(
-          `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(placeQuery)}`
-        );
-        const data = await resp.json();
-        if (Array.isArray(data) && data.length > 0) {
-          coords = [parseFloat(data[0].lon), parseFloat(data[0].lat)];
+    const popupHtml = `<div style="color:#141414;font-family:inherit;padding:2px 4px;"><strong>${popupTitle.replace(/</g, '&lt;')}</strong><br><small>${popupLocation.replace(/</g, '&lt;')}</small></div>`;
+
+    if (mapToken && typeof mapboxgl !== "undefined") {
+      mapboxgl.accessToken = mapToken;
+
+      try {
+        if (placeQuery && placeQuery !== ",") {
+          const geoResp = await fetch(
+            `https://api.mapbox.com/geocoding/v5/mapbox.places/${encodeURIComponent(placeQuery)}.json?access_token=${encodeURIComponent(mapToken)}&limit=1`
+          );
+          const geoData = await geoResp.json();
+          if (geoData && Array.isArray(geoData.features) && geoData.features.length > 0) {
+            coords = geoData.features[0].center;
+          }
         }
-      }
-    } catch (_) {}
+      } catch (_) {}
 
-    const map = new maplibregl.Map({
-      style: "https://tiles.openfreemap.org/styles/liberty",
-      center: coords,
-      zoom: 10.5,
-      container: "map",
-    });
+      const map = new mapboxgl.Map({
+        container: "map",
+        style: "mapbox://styles/mapbox/streets-v12",
+        center: coords,
+        zoom: 10.5,
+      });
 
-    new maplibregl.Marker({ color: "#e84838" })
-      .setLngLat(coords)
-      .setPopup(
-        new maplibregl.Popup({ offset: 25 }).setHTML(
-          `<div style="color:#141414;font-family:inherit;"><strong><%= hotel.title.replace(/"/g, '&quot;') %></strong><br><small><%= (hotel.location || '') %></small></div>`
-        )
-      )
-      .addTo(map);
+      map.addControl(new mapboxgl.NavigationControl(), "top-right");
+
+      new mapboxgl.Marker({ color: "#e84838" })
+        .setLngLat(coords)
+        .setPopup(new mapboxgl.Popup({ offset: 25 }).setHTML(popupHtml))
+        .addTo(map);
+    } else if (typeof maplibregl !== "undefined") {
+      try {
+        if (placeQuery && placeQuery !== ",") {
+          const resp = await fetch(
+            `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(placeQuery)}`
+          );
+          const data = await resp.json();
+          if (Array.isArray(data) && data.length > 0) {
+            coords = [parseFloat(data[0].lon), parseFloat(data[0].lat)];
+          }
+        }
+      } catch (_) {}
+
+      const map = new maplibregl.Map({
+        style: {
+          version: 8,
+          sources: {
+            osm: {
+              type: "raster",
+              tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
+              tileSize: 256,
+              attribution: "&copy; OpenStreetMap contributors",
+            },
+          },
+          layers: [{ id: "osm", type: "raster", source: "osm" }],
+        },
+        center: coords,
+        zoom: 10.5,
+        container: "map",
+      });
+
+      map.addControl(new maplibregl.NavigationControl(), "top-right");
+
+      new maplibregl.Marker({ color: "#e84838" })
+        .setLngLat(coords)
+        .setPopup(new maplibregl.Popup({ offset: 25 }).setHTML(popupHtml))
+        .addTo(map);
+    }
   })();
 </script>
